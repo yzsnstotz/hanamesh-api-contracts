@@ -1,4 +1,4 @@
-import type {LocalizedText} from '@hanamesh/api-contracts/catalog/localized';
+import type {Locale,LocalizedText} from '@hanamesh/api-contracts/catalog/localized';
 export declare const DISCOVERY_SCHEMA: object;
 export declare const DISCOVERY_RULES_VERSION: 'hanamesh-initial-v1';
 export declare const DISCOVERY_TAXONOMY_VERSION: 'hanamesh-discovery-taxonomy-v1';
@@ -18,7 +18,7 @@ export interface DiscoveryProjection {readonly watermark:string|null;readonly as
 export interface DiscoveryListFields {readonly projection:DiscoveryProjection;readonly domainIds:readonly string[];readonly subdivisions:readonly string[];readonly taxonomyVersion:'hanamesh-discovery-taxonomy-v1';readonly overview:DiscoveryOverview|null;readonly score:DiscoveryScore;readonly trustBadges:readonly DiscoveryTrustBadge[];readonly featured:readonly DiscoveryFeatured[];readonly similarGroup:DiscoverySimilarGroup|null}
 export interface DiscoveryReason {readonly text:LocalizedText;readonly evidence:readonly DiscoveryEvidence[]}
 /** Recommendation reasons never appear in list/search DTOs. */
-export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingV1}
+export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingV2}
 export interface DiscoveryFacet {readonly id:string;readonly name:LocalizedText;readonly count:number;readonly capped:boolean}
 export interface DiscoveryPage<T extends {readonly hanaId:string}={readonly hanaId:string}> {readonly projection:DiscoveryProjection;readonly capped:boolean;readonly items:readonly (T & DiscoveryListFields)[];readonly next:string|null;readonly total:number;readonly domains:readonly DiscoveryFacet[];readonly subdivisions:readonly DiscoveryFacet[];readonly phase:'early'|'growth';readonly window?:{readonly capped:boolean;readonly countsCapped:boolean;readonly indexReady:boolean}}
 
@@ -27,22 +27,23 @@ export interface DiscoveryQuery {readonly domain?:string;readonly subdivision?:s
 export interface DiscoveryDomainDirectory {readonly projection:DiscoveryProjection;readonly taxonomyVersion:'hanamesh-discovery-taxonomy-v1';readonly domains:readonly (DiscoveryFacet & {readonly subdivisions:readonly DiscoveryFacet[]})[]}
 export interface DiscoveryStageConfig {readonly phase:'early'|'growth';readonly showPlatformData:boolean}
 
-export type CatalogRatingDimensionId = 'onboarding' | 'documentation' | 'maintenance' | 'safety' | 'popularity';
+export type CatalogRatingDimensionId = 'usefulness' | 'onboarding' | 'documentation' | 'maintenance' | 'safety' | 'popularity';
 export interface CatalogRatingDimension {readonly score:number|null;readonly reason:string}
 export interface CatalogRatingEvidence {
   readonly section:CatalogRatingDimensionId|'copy'|'strongest'|'weakest';
   readonly point:string;
   readonly sources:readonly {readonly path:string;readonly lines:string;readonly quote:string;readonly url:string}[];
 }
-export interface CatalogRatingV1 {
-  readonly version:1;
-  readonly language:'zh';
+/** Trusted import and stored card. It is written in `language`; the platform computes the total. */
+export interface CatalogRatingCardV2 {
+  readonly version:2;
+  readonly language:Locale;
   readonly repository:string;
   readonly directory:string;
   readonly revision:string;
   readonly overview:{readonly what:string;readonly helps:string;readonly howToStart:string;readonly who:string};
   readonly oneLiner:string;
-  readonly total:number|null;
+  /** null for a rated card. A rated card has numeric usefulness, onboarding, documentation and maintenance scores. */
   readonly unratedReason:string|null;
   readonly dimensions:Readonly<Record<CatalogRatingDimensionId,CatalogRatingDimension>>;
   readonly popularity:{readonly stars:number|null;readonly downloads30d:number|null;readonly pushedAt:string|null};
@@ -52,9 +53,26 @@ export interface CatalogRatingV1 {
   readonly evidence:readonly CatalogRatingEvidence[];
   readonly basisNote:string|null;
 }
+/** The reader-facing text of one card. Arrays keep the source order and length; quotes stay in the source. */
+export interface CatalogRatingTextsV2 {
+  readonly overview:CatalogRatingCardV2['overview'];
+  readonly oneLiner:string;
+  readonly unratedReason:string|null;
+  readonly dimensions:Readonly<Record<CatalogRatingDimensionId,{readonly reason:string}>>;
+  readonly recommendation:string;
+  readonly cautions:readonly string[];
+  readonly verdict:string;
+  readonly evidence:readonly {readonly point:string}[];
+  readonly basisNote:string|null;
+}
+/** Detail projection. `total` is computed by the platform from the dimension scores; `translations` holds API translations of the current card. */
+export interface CatalogRatingV2 extends CatalogRatingCardV2 {
+  readonly total:number|null;
+  readonly translations:Readonly<Partial<Record<Locale,CatalogRatingTextsV2>>>;
+}
 export interface CatalogRatingBatch {
   readonly key:string;
-  readonly items:readonly {readonly hanaId:string;readonly rating:CatalogRatingV1}[];
+  readonly items:readonly {readonly hanaId:string;readonly rating:CatalogRatingCardV2}[];
 }
 export interface CatalogRatingBatchReceipt {
   readonly key:string;

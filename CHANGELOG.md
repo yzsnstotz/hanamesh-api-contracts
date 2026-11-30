@@ -1,3 +1,8 @@
+# 0.32.0 candidate
+
+- Replace the published rating card v1 with v2 (no v1 reader): a sixth dimension `usefulness`, evidence section `usefulness`, a source `language` from the catalog locales, and per-locale `translations` of the card text.
+- Imported `ratingCard` values carry no total. The detail `rating.total` is computed by the platform from the dimension scores (usefulness 40, onboarding 19, documentation 15, maintenance 15, safety 11).
+
 # 0.30.0 candidate
 
 - Retain the unified catalog query, localized verification email, and authenticated token-visible GitHub namespaces.

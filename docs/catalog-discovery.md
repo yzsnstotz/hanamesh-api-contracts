@@ -47,23 +47,35 @@ There is no union, adapter, dual write or legacy payload reader. Taxonomy IDs an
 remain owned by Indexer. Summary and other provider-owned text fields adopt `LocalizedText`
 at their public ports in the corresponding consumer tasks, not through an invented discovery summary field.
 
-## Published rating card v1
+## Published rating card v2
 
 A detail response may include `rating` alongside the existing discovery fields. The
 rating includes the reviewed source repository, plugin directory and exact Git
-revision, the Chinese overview and one-line summary, five dimensions with reasons,
-verified evidence, a recommendation, up to three cautions, and a verdict. Evidence
-links target lines at the same source revision. The rating is absent on list items
-and on detail items without a published card.
+revision, the overview and one-line summary, six dimensions with reasons, verified
+evidence, a recommendation, up to three cautions, and a verdict. Evidence links
+target lines at the same source revision. The rating is absent on list items and on
+detail items without a published card. Version 1 cards are retired without a reader.
 
-The four quality weights are onboarding 25, documentation 20, maintenance 20,
-and safety 15. The total is normalized by the sum of available quality weights
-and displayed out of ten. A missing optional safety dimension remains null.
-Popularity has a separate dimension, stars, recent downloads and last push
-observation. It has no weight in the total. A card with insufficient material
-has a null total and a reason. The prior assessment continues to power ranking.
+A card states the `language` it is written in, one of the catalog locales. There is
+no preferred language. `translations` maps other locales to the reader-facing text
+of the same card (`ratingTexts`): overview, one-liner, unrated reason, each dimension
+reason, recommendation, cautions, verdict, evidence points and basis note, with the
+same array order and length as the source. Scores, evidence sources and quotes stay
+in the source card. A translation is produced through the catalog translation API
+path for an explicit request or a costed batch and is dropped when the card changes.
 
-The trusted batch input `ratingBatch` carries one key and 1–50 distinct Hana IDs.
+The five quality weights are usefulness 40, onboarding 19, documentation 15,
+maintenance 15 and safety 11. The platform computes `total` from the dimension
+scores, normalized by the sum of available quality weights and rounded to one
+decimal out of ten. An imported card carries no total. A missing optional safety
+dimension remains null. Popularity has a separate dimension, stars, recent
+downloads and last push observation. It has no weight in the total. A card with
+insufficient material has an `unratedReason` and a null total; a rated card has
+numeric usefulness, onboarding, documentation and maintenance scores. The prior
+assessment continues to power ranking.
+
+The trusted batch input `ratingBatch` carries one key and 1–50 distinct Hana IDs with
+`ratingCard` values.
 The writer verifies the exact repository and directory of each listed canonical Hana.
 It records a payload SHA-256 and a per-Hana status in a durable receipt. A replay
 with the same key and payload returns that receipt. A different payload for the

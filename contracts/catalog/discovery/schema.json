@@ -1392,6 +1392,7 @@
       "properties": {
         "section": {
           "enum": [
+            "usefulness",
             "onboarding",
             "documentation",
             "maintenance",
@@ -1423,14 +1424,51 @@
       ],
       "additionalProperties": false
     },
-    "rating": {
+    "ratingRatedDimensions": {
+      "type": "object",
+      "properties": {
+        "usefulness": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "onboarding": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "documentation": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "maintenance": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "ratingCard": {
       "type": "object",
       "properties": {
         "version": {
-          "const": 1
+          "const": 2
         },
         "language": {
-          "const": "zh"
+          "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/locale"
         },
         "repository": {
           "type": "string",
@@ -1485,18 +1523,6 @@
           "minLength": 1,
           "maxLength": 240
         },
-        "total": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 10
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "unratedReason": {
           "anyOf": [
             {
@@ -1512,6 +1538,9 @@
         "dimensions": {
           "type": "object",
           "properties": {
+            "usefulness": {
+              "$ref": "#/$defs/ratingDimension"
+            },
             "onboarding": {
               "$ref": "#/$defs/ratingDimension"
             },
@@ -1553,6 +1582,7 @@
             }
           },
           "required": [
+            "usefulness",
             "onboarding",
             "documentation",
             "maintenance",
@@ -1654,7 +1684,6 @@
         "revision",
         "overview",
         "oneLiner",
-        "total",
         "unratedReason",
         "dimensions",
         "popularity",
@@ -1667,51 +1696,314 @@
       "additionalProperties": false,
       "if": {
         "properties": {
-          "total": {
+          "unratedReason": {
             "type": "null"
           }
         }
       },
       "then": {
         "properties": {
+          "dimensions": {
+            "$ref": "#/$defs/ratingRatedDimensions"
+          }
+        }
+      }
+    },
+    "ratingTexts": {
+      "type": "object",
+      "properties": {
+        "overview": {
+          "$ref": "#/$defs/ratingCard/properties/overview"
+        },
+        "oneLiner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "unratedReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "usefulness": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "onboarding": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "documentation": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "maintenance": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "safety": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "popularity": {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "usefulness",
+            "onboarding",
+            "documentation",
+            "maintenance",
+            "safety",
+            "popularity"
+          ],
+          "additionalProperties": false
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "cautions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "maxItems": 3
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "point": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              }
+            },
+            "required": [
+              "point"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128
+        },
+        "basisNote": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "overview",
+        "oneLiner",
+        "unratedReason",
+        "dimensions",
+        "recommendation",
+        "cautions",
+        "verdict",
+        "evidence",
+        "basisNote"
+      ],
+      "additionalProperties": false
+    },
+    "rating": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/ratingCard/properties/version"
+        },
+        "language": {
+          "$ref": "#/$defs/ratingCard/properties/language"
+        },
+        "repository": {
+          "$ref": "#/$defs/ratingCard/properties/repository"
+        },
+        "directory": {
+          "$ref": "#/$defs/ratingCard/properties/directory"
+        },
+        "revision": {
+          "$ref": "#/$defs/ratingCard/properties/revision"
+        },
+        "overview": {
+          "$ref": "#/$defs/ratingCard/properties/overview"
+        },
+        "oneLiner": {
+          "$ref": "#/$defs/ratingCard/properties/oneLiner"
+        },
+        "unratedReason": {
+          "$ref": "#/$defs/ratingCard/properties/unratedReason"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions"
+        },
+        "popularity": {
+          "$ref": "#/$defs/ratingCard/properties/popularity"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/ratingCard/properties/recommendation"
+        },
+        "cautions": {
+          "$ref": "#/$defs/ratingCard/properties/cautions"
+        },
+        "verdict": {
+          "$ref": "#/$defs/ratingCard/properties/verdict"
+        },
+        "evidence": {
+          "$ref": "#/$defs/ratingCard/properties/evidence"
+        },
+        "basisNote": {
+          "$ref": "#/$defs/ratingCard/properties/basisNote"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/locale"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ratingTexts"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "language",
+        "repository",
+        "directory",
+        "revision",
+        "overview",
+        "oneLiner",
+        "unratedReason",
+        "dimensions",
+        "popularity",
+        "recommendation",
+        "cautions",
+        "verdict",
+        "evidence",
+        "basisNote",
+        "total",
+        "translations"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
           "unratedReason": {
-            "type": "string"
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "dimensions": {
+            "$ref": "#/$defs/ratingRatedDimensions"
           }
         }
       },
       "else": {
         "properties": {
-          "unratedReason": {
+          "total": {
             "type": "null"
-          },
-          "dimensions": {
-            "properties": {
-              "onboarding": {
-                "properties": {
-                  "score": {
-                    "type": "number"
-                  }
-                },
-                "type": "object"
-              },
-              "documentation": {
-                "properties": {
-                  "score": {
-                    "type": "number"
-                  }
-                },
-                "type": "object"
-              },
-              "maintenance": {
-                "properties": {
-                  "score": {
-                    "type": "number"
-                  }
-                },
-                "type": "object"
-              }
-            },
-            "type": "object"
           }
         }
       }
@@ -1737,7 +2029,7 @@
                 "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
               },
               "rating": {
-                "$ref": "#/$defs/rating"
+                "$ref": "#/$defs/ratingCard"
               }
             },
             "required": [
