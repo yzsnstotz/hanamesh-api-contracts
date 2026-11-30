@@ -15,7 +15,7 @@ export interface DiscoveryFeatured {readonly domainId:string;readonly rank:numbe
 /** List/search use these fields. Unknown facts are null/empty. Host alone composes Registry claim evidence. */
 /** Completed per-item projection; a page/directory watermark is the greatest published row version, not a whole-catalog freshness guarantee. */
 export interface DiscoveryProjection {readonly watermark:string|null;readonly assessedAt:string|null;readonly rulesVersion:'hanamesh-initial-v1';readonly projectionAt:string|null}
-export interface DiscoveryListFields {readonly projection:DiscoveryProjection;readonly domainIds:readonly string[];readonly subdivisions:readonly string[];readonly taxonomyVersion:'hanamesh-discovery-taxonomy-v1';readonly overview:DiscoveryOverview|null;readonly score:DiscoveryScore;readonly trustBadges:readonly DiscoveryTrustBadge[];readonly featured:readonly DiscoveryFeatured[];readonly similarGroup:DiscoverySimilarGroup|null}
+export interface DiscoveryListFields {readonly projection:DiscoveryProjection;readonly domainIds:readonly string[];readonly subdivisions:readonly string[];readonly taxonomyVersion:'hanamesh-discovery-taxonomy-v1';readonly overview:DiscoveryOverview|null;readonly score:DiscoveryScore;readonly trustBadges:readonly DiscoveryTrustBadge[];readonly featured:readonly DiscoveryFeatured[];readonly similarGroup:DiscoverySimilarGroup|null;readonly ratingSummary?:CatalogRatingSummaryV2}
 export interface DiscoveryReason {readonly text:LocalizedText;readonly evidence:readonly DiscoveryEvidence[]}
 /** Recommendation reasons never appear in list/search DTOs. */
 export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingV2}
@@ -29,6 +29,23 @@ export interface DiscoveryStageConfig {readonly phase:'early'|'growth';readonly 
 
 export type CatalogRatingDimensionId = 'usefulness' | 'onboarding' | 'documentation' | 'maintenance' | 'safety' | 'popularity';
 export interface CatalogRatingDimension {readonly score:number|null;readonly reason:string}
+/** Usefulness levels chosen by the rating model (owner 11-29 §四, 11-30 three-axis scheme). The platform maps them to a 1–10 score. */
+export interface CatalogRatingUsefulnessLevels {
+  /** 3 core high frequency, 2 common, 1 specific audience, 0 nice to have. */
+  readonly problem:0|1|2|3;
+  /** 3 complete loop, 2 main loop with a clear gap, 1 one step only, 0 demo or no effect. */
+  readonly completeness:0|1|2|3;
+  /** 2 no alternative, 1 verifiable difference, 0 close to existing plugins. */
+  readonly uniqueness:0|1|2;
+  /** Best in its domain with source proof; raises a full 8 to 10. */
+  readonly bestInDomain:boolean;
+}
+export type CatalogRatingCardDimensions = Readonly<Record<Exclude<CatalogRatingDimensionId,'usefulness'>,CatalogRatingDimension>> & {
+  readonly usefulness:{readonly levels:CatalogRatingUsefulnessLevels|null;readonly reason:string};
+};
+export type CatalogRatingDimensions = Readonly<Record<Exclude<CatalogRatingDimensionId,'usefulness'>,CatalogRatingDimension>> & {
+  readonly usefulness:{readonly score:number|null;readonly levels:CatalogRatingUsefulnessLevels|null;readonly reason:string};
+};
 export interface CatalogRatingEvidence {
   readonly section:CatalogRatingDimensionId|'copy'|'strongest'|'weakest';
   readonly point:string;
@@ -43,9 +60,9 @@ export interface CatalogRatingCardV2 {
   readonly revision:string;
   readonly overview:{readonly what:string;readonly helps:string;readonly howToStart:string;readonly who:string};
   readonly oneLiner:string;
-  /** null for a rated card. A rated card has numeric usefulness, onboarding, documentation and maintenance scores. */
+  /** null for a rated card. A rated card has usefulness levels and numeric onboarding, documentation and maintenance scores. */
   readonly unratedReason:string|null;
-  readonly dimensions:Readonly<Record<CatalogRatingDimensionId,CatalogRatingDimension>>;
+  readonly dimensions:CatalogRatingCardDimensions;
   readonly popularity:{readonly stars:number|null;readonly downloads30d:number|null;readonly pushedAt:string|null};
   readonly recommendation:string;
   readonly cautions:readonly string[];
@@ -66,9 +83,18 @@ export interface CatalogRatingTextsV2 {
   readonly basisNote:string|null;
 }
 /** Detail projection. `total` is computed by the platform from the dimension scores; `translations` holds API translations of the current card. */
-export interface CatalogRatingV2 extends CatalogRatingCardV2 {
+export interface CatalogRatingV2 extends Omit<CatalogRatingCardV2,'dimensions'> {
+  /** The usefulness score is computed by the platform from its levels. */
+  readonly dimensions:CatalogRatingDimensions;
   readonly total:number|null;
   readonly translations:Readonly<Partial<Record<Locale,CatalogRatingTextsV2>>>;
+}
+export interface CatalogRatingSummaryTexts {readonly oneLiner:string;readonly recommendation:string;readonly unratedReason:string|null}
+/** List projection of a published card: platform total, short texts and their current translations. */
+export interface CatalogRatingSummaryV2 extends CatalogRatingSummaryTexts {
+  readonly language:Locale;
+  readonly total:number|null;
+  readonly translations:Readonly<Partial<Record<Locale,CatalogRatingSummaryTexts>>>;
 }
 export interface CatalogRatingBatch {
   readonly key:string;

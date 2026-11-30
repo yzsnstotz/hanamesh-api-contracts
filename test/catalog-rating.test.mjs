@@ -10,11 +10,13 @@ ajv.addSchema(LOCALIZED_SCHEMA);
 ajv.addSchema(DISCOVERY_SCHEMA);
 const valid = name => ajv.getSchema(DISCOVERY_SCHEMA.$id+'#/$defs/'+name);
 const dimension = {score:8,reason:'装好就能用。'};
+const levels = {problem:2,completeness:3,uniqueness:1,bestInDomain:false};
+const useful = {levels,reason:'常见问题，能闭环。'};
 const card = {
   version:2, language:'zh', repository:'example/plugin', directory:'', revision:'a'.repeat(40),
   overview:{what:'插件',helps:'整理笔记',howToStart:'在市场安装',who:'笔记用户'},
   oneLiner:'整理笔记', unratedReason:null,
-  dimensions:{usefulness:dimension,onboarding:dimension,documentation:dimension,maintenance:dimension,safety:{...dimension,score:null},popularity:{...dimension,score:0}},
+  dimensions:{usefulness:useful,onboarding:dimension,documentation:dimension,maintenance:dimension,safety:{...dimension,score:null},popularity:{...dimension,score:0}},
   popularity:{stars:0,downloads30d:null,pushedAt:null},
   recommendation:'适合整理资料', cautions:['先备份'], verdict:'装好后就可以整理笔记。',
   evidence:['usefulness','onboarding','documentation'].map(section=>({section,point:'安装说明',sources:[{
@@ -30,7 +32,7 @@ const texts = {
   recommendation:'Good for notes', cautions:['Back up first'], verdict:'Install it to organize notes.',
   evidence:card.evidence.map(()=>({point:'Install guide'})), basisNote:null
 };
-const rating = {...card,total:8,translations:{en:texts}};
+const rating = {...card,dimensions:{...card.dimensions,usefulness:{...useful,score:7}},total:7.6,translations:{en:texts}};
 
 test('the rating card has six dimensions, a source language and no model total',()=>{
   assert.equal(valid('ratingCard')(card),true);
@@ -42,12 +44,15 @@ test('the rating card has six dimensions, a source language and no model total',
     {...card,cautions:['一','二','三','四']},
     {...card,evidence:[{...card.evidence[0],sources:[{...card.evidence[0].sources[0],url:'javascript:alert(1)'}]}]},
     {...card,dimensions:{...card.dimensions,safety:{score:0,reason:'零分'}}},
-    {...card,dimensions:{...card.dimensions,usefulness:{...dimension,score:null}}},
+    {...card,dimensions:{...card.dimensions,usefulness:{...useful,levels:null}}},
+    {...card,dimensions:{...card.dimensions,usefulness:{...useful,score:7}}},
+    {...card,dimensions:{...card.dimensions,usefulness:{...useful,levels:{...levels,problem:4}}}},
+    {...card,dimensions:{...card.dimensions,usefulness:{...useful,levels:{...levels,uniqueness:3}}}},
     {...card,dimensions:{...card.dimensions,onboarding:{...dimension,score:null}}},
     {...card,dimensions:(({usefulness,...rest})=>rest)(card.dimensions)},
     {...card,requestId:'private'},
   ]) assert.equal(valid('ratingCard')(invalid),false,JSON.stringify(invalid));
-  const unrated={...card,unratedReason:'没有安装说明',dimensions:{...card.dimensions,usefulness:{...dimension,score:null}}};
+  const unrated={...card,unratedReason:'没有安装说明',dimensions:{...card.dimensions,usefulness:{...useful,levels:null}}};
   assert.equal(valid('ratingCard')(unrated),true);
 });
 
@@ -62,6 +67,7 @@ test('the detail rating carries the platform total and per-locale translations',
     {...rating,unratedReason:'没有安装说明'},
     (({translations,...rest})=>rest)(rating),
     {...rating,translations:{fr:texts}},
+    {...rating,dimensions:card.dimensions},
     {...rating,translations:{en:{...texts,evidence:[{point:'x',quote:'y'}]}}},
     {...rating,translations:{en:{...texts,dimensions:(({usefulness,...rest})=>rest)(reasons)}}},
   ]) assert.equal(valid('rating')(invalid),false,JSON.stringify(invalid));
@@ -74,4 +80,15 @@ test('the bounded import batch has a closed envelope, carries cards and requires
   assert.equal(valid('ratingBatch')({...batch,items:[]}),false);
   assert.equal(valid('ratingBatch')({...batch,items:[{hanaId:'wrong',rating:card}]}),false);
   assert.equal(valid('ratingBatch')({...batch,debug:true}),false);
+});
+
+test('list items may carry the rating summary with the platform total and translated short texts',()=>{
+  const summary={language:'zh',total:7.6,oneLiner:'整理笔记',recommendation:'适合整理资料',unratedReason:null,
+    translations:{en:{oneLiner:'Organizes notes',recommendation:'Good for notes',unratedReason:null}}};
+  assert.equal(valid('ratingSummary')(summary),true);
+  assert.equal(valid('ratingSummary')({...summary,total:null,unratedReason:'资料不足'}),true);
+  assert.equal(valid('detailItem')({...detail,rating,ratingSummary:summary}),true);
+  assert.equal(valid('item')({...detail,reasons:undefined,ratingSummary:summary}),valid('item')({...detail,reasons:undefined}));
+  for(const invalid of [{...summary,cautions:[]},{...summary,translations:{fr:summary.translations.en}},(({translations,...rest})=>rest)(summary)])
+    assert.equal(valid('ratingSummary')(invalid),false,JSON.stringify(invalid));
 });

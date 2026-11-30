@@ -652,6 +652,9 @@
         },
         "projection": {
           "$ref": "#/$defs/projection"
+        },
+        "ratingSummary": {
+          "$ref": "#/$defs/ratingSummary"
         }
       },
       "required": [
@@ -733,6 +736,9 @@
         },
         "rating": {
           "$ref": "#/$defs/rating"
+        },
+        "ratingSummary": {
+          "$ref": "#/$defs/ratingSummary"
         }
       },
       "required": [
@@ -811,7 +817,10 @@
         "projection": {
           "$ref": "#/$defs/projection"
         },
-        "rating": false
+        "rating": false,
+        "ratingSummary": {
+          "$ref": "#/$defs/ratingSummary"
+        }
       },
       "required": [
         "hanaId",
@@ -1087,6 +1096,9 @@
         },
         "rating": {
           "$ref": "#/$defs/rating"
+        },
+        "ratingSummary": {
+          "$ref": "#/$defs/ratingSummary"
         }
       },
       "required": [
@@ -1424,14 +1436,44 @@
       ],
       "additionalProperties": false
     },
+    "ratingUsefulnessLevels": {
+      "type": "object",
+      "properties": {
+        "problem": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "completeness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "uniqueness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "bestInDomain": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "problem",
+        "completeness",
+        "uniqueness",
+        "bestInDomain"
+      ],
+      "additionalProperties": false
+    },
     "ratingRatedDimensions": {
       "type": "object",
       "properties": {
         "usefulness": {
           "type": "object",
           "properties": {
-            "score": {
-              "type": "number"
+            "levels": {
+              "type": "object"
             }
           }
         },
@@ -1539,7 +1581,29 @@
           "type": "object",
           "properties": {
             "usefulness": {
-              "$ref": "#/$defs/ratingDimension"
+              "type": "object",
+              "properties": {
+                "levels": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ratingUsefulnessLevels"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "levels",
+                "reason"
+              ],
+              "additionalProperties": false
             },
             "onboarding": {
               "$ref": "#/$defs/ratingDimension"
@@ -1893,6 +1957,110 @@
       ],
       "additionalProperties": false
     },
+    "ratingDimensions": {
+      "type": "object",
+      "properties": {
+        "usefulness": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "levels": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ratingUsefulnessLevels"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            }
+          },
+          "required": [
+            "score",
+            "levels",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "onboarding": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions/properties/onboarding"
+        },
+        "documentation": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions/properties/documentation"
+        },
+        "maintenance": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions/properties/maintenance"
+        },
+        "safety": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions/properties/safety"
+        },
+        "popularity": {
+          "$ref": "#/$defs/ratingCard/properties/dimensions/properties/popularity"
+        }
+      },
+      "required": [
+        "usefulness",
+        "onboarding",
+        "documentation",
+        "maintenance",
+        "safety",
+        "popularity"
+      ],
+      "additionalProperties": false
+    },
+    "ratingScoredDimensions": {
+      "type": "object",
+      "properties": {
+        "usefulness": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "onboarding": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "documentation": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "maintenance": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
     "rating": {
       "type": "object",
       "properties": {
@@ -1921,7 +2089,7 @@
           "$ref": "#/$defs/ratingCard/properties/unratedReason"
         },
         "dimensions": {
-          "$ref": "#/$defs/ratingCard/properties/dimensions"
+          "$ref": "#/$defs/ratingDimensions"
         },
         "popularity": {
           "$ref": "#/$defs/ratingCard/properties/popularity"
@@ -1996,7 +2164,7 @@
             "type": "number"
           },
           "dimensions": {
-            "$ref": "#/$defs/ratingRatedDimensions"
+            "$ref": "#/$defs/ratingScoredDimensions"
           }
         }
       },
@@ -2007,6 +2175,99 @@
           }
         }
       }
+    },
+    "ratingSummaryTexts": {
+      "type": "object",
+      "properties": {
+        "oneLiner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "unratedReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "oneLiner",
+        "recommendation",
+        "unratedReason"
+      ],
+      "additionalProperties": false
+    },
+    "ratingSummary": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/locale"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oneLiner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "unratedReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 600
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/locale"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ratingSummaryTexts"
+          }
+        }
+      },
+      "required": [
+        "language",
+        "total",
+        "oneLiner",
+        "recommendation",
+        "unratedReason",
+        "translations"
+      ],
+      "additionalProperties": false
     },
     "ratingBatch": {
       "type": "object",

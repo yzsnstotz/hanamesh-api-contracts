@@ -64,6 +64,15 @@ same array order and length as the source. Scores, evidence sources and quotes s
 in the source card. A translation is produced through the catalog translation API
 path for an explicit request or a costed batch and is dropped when the card changes.
 
+Usefulness carries the three levels chosen by the rating model instead of a score:
+`problem` (3 core high frequency, 2 common, 1 specific audience, 0 nice to have),
+`completeness` (3 complete loop, 2 main loop with a clear gap, 1 one step, 0 demo or
+no effect), `uniqueness` (2 no alternative, 1 verifiable difference, 0 close to
+existing plugins) and `bestInDomain`. The platform maps the sum (0–8) to a score of
+sum + 1; a full 8 with `bestInDomain` gives 10. A `problem` of 0 caps the score at 5 and
+a `completeness` of 0 caps it at 2. The detail projection returns that integer as
+`dimensions.usefulness.score` beside the levels.
+
 The five quality weights are usefulness 40, onboarding 19, documentation 15,
 maintenance 15 and safety 11. The platform computes `total` from the dimension
 scores, normalized by the sum of available quality weights and rounded to one
@@ -73,6 +82,10 @@ downloads and last push observation. It has no weight in the total. A card with
 insufficient material has an `unratedReason` and a null total; a rated card has
 numeric usefulness, onboarding, documentation and maintenance scores. The prior
 assessment continues to power ranking.
+
+List and detail items with a published card carry `ratingSummary`: the source
+language, the platform total, the one-liner, the recommendation, the unrated reason and
+the current translations of those three texts. It is absent without a card.
 
 The trusted batch input `ratingBatch` carries one key and 1–50 distinct Hana IDs with
 `ratingCard` values.

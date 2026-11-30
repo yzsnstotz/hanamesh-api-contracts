@@ -1,6 +1,8 @@
 # 0.32.0 candidate
 
 - Replace the published rating card v1 with v2 (no v1 reader): a sixth dimension `usefulness`, evidence section `usefulness`, a source `language` from the catalog locales, and per-locale `translations` of the card text.
+- Usefulness carries three levels (problem, completeness, uniqueness) plus `bestInDomain`; the platform maps them to the 1–10 usefulness score.
+- List and detail items may carry `ratingSummary` (total, one-liner, recommendation, unrated reason and their translations).
 - Imported `ratingCard` values carry no total. The detail `rating.total` is computed by the platform from the dimension scores (usefulness 40, onboarding 19, documentation 15, maintenance 15, safety 11).
 
 # 0.30.0 candidate
