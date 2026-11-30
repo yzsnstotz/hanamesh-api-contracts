@@ -76,7 +76,7 @@ export interface CatalogRatingCardV2 {
 export interface CatalogRatingTextsV2 {
   readonly overview:CatalogRatingCardV2['overview'];
   readonly oneLiner:string;
-  /** A translation may exceed 40 characters (up to 120). */
+  /** A faithful translation may exceed 40 characters (up to 300); cards clamp it to two lines. */
   readonly shortReason:string;
   readonly unratedReason:string|null;
   readonly dimensions:Readonly<Record<CatalogRatingDimensionId,{readonly reason:string}>>;

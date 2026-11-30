@@ -52,7 +52,8 @@ at their public ports in the corresponding consumer tasks, not through an invent
 A detail response may include `rating` alongside the existing discovery fields. The
 rating includes the reviewed source repository, plugin directory and exact Git
 revision, the overview and one-line summary, a `shortReason` for catalog cards (at most
-40 characters in the card language; a translation may use up to 120), six dimensions with reasons, verified
+40 characters in the card language; a faithful translation may use up to 300 and
+cards clamp it to two lines), six dimensions with reasons, verified
 evidence, a recommendation, up to three cautions, and a verdict. Evidence links
 target lines at the same source revision. The rating is absent on list items and on
 detail items without a published card. Version 1 cards are retired without a reader.
