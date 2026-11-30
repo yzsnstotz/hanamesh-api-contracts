@@ -1565,6 +1565,11 @@
           "minLength": 1,
           "maxLength": 240
         },
+        "shortReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
         "unratedReason": {
           "anyOf": [
             {
@@ -1748,6 +1753,7 @@
         "revision",
         "overview",
         "oneLiner",
+        "shortReason",
         "unratedReason",
         "dimensions",
         "popularity",
@@ -1783,6 +1789,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 240
+        },
+        "shortReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
         },
         "unratedReason": {
           "anyOf": [
@@ -1947,6 +1958,7 @@
       "required": [
         "overview",
         "oneLiner",
+        "shortReason",
         "unratedReason",
         "dimensions",
         "recommendation",
@@ -2085,6 +2097,9 @@
         "oneLiner": {
           "$ref": "#/$defs/ratingCard/properties/oneLiner"
         },
+        "shortReason": {
+          "$ref": "#/$defs/ratingCard/properties/shortReason"
+        },
         "unratedReason": {
           "$ref": "#/$defs/ratingCard/properties/unratedReason"
         },
@@ -2139,6 +2154,7 @@
         "revision",
         "overview",
         "oneLiner",
+        "shortReason",
         "unratedReason",
         "dimensions",
         "popularity",
@@ -2184,6 +2200,11 @@
           "minLength": 1,
           "maxLength": 240
         },
+        "shortReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
         "recommendation": {
           "type": "string",
           "minLength": 1,
@@ -2204,6 +2225,7 @@
       },
       "required": [
         "oneLiner",
+        "shortReason",
         "recommendation",
         "unratedReason"
       ],
@@ -2231,6 +2253,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 240
+        },
+        "shortReason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
         },
         "recommendation": {
           "type": "string",
@@ -2263,6 +2290,7 @@
         "language",
         "total",
         "oneLiner",
+        "shortReason",
         "recommendation",
         "unratedReason",
         "translations"

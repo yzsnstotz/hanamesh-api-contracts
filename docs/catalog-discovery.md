@@ -51,7 +51,8 @@ at their public ports in the corresponding consumer tasks, not through an invent
 
 A detail response may include `rating` alongside the existing discovery fields. The
 rating includes the reviewed source repository, plugin directory and exact Git
-revision, the overview and one-line summary, six dimensions with reasons, verified
+revision, the overview and one-line summary, a `shortReason` for catalog cards (at most
+40 characters in the card language; a translation may use up to 120), six dimensions with reasons, verified
 evidence, a recommendation, up to three cautions, and a verdict. Evidence links
 target lines at the same source revision. The rating is absent on list items and on
 detail items without a published card. Version 1 cards are retired without a reader.
@@ -84,7 +85,7 @@ numeric usefulness, onboarding, documentation and maintenance scores. The prior
 assessment continues to power ranking.
 
 List and detail items with a published card carry `ratingSummary`: the source
-language, the platform total, the one-liner, the recommendation, the unrated reason and
+language, the platform total, the one-liner, the short reason, the recommendation, the unrated reason and
 the current translations of those three texts. It is absent without a card.
 
 The trusted batch input `ratingBatch` carries one key and 1–50 distinct Hana IDs with

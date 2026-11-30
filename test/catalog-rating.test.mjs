@@ -15,7 +15,7 @@ const useful = {levels,reason:'常见问题，能闭环。'};
 const card = {
   version:2, language:'zh', repository:'example/plugin', directory:'', revision:'a'.repeat(40),
   overview:{what:'插件',helps:'整理笔记',howToStart:'在市场安装',who:'笔记用户'},
-  oneLiner:'整理笔记', unratedReason:null,
+  oneLiner:'整理笔记', shortReason:'想整理笔记的人用得上，装好就能用', unratedReason:null,
   dimensions:{usefulness:useful,onboarding:dimension,documentation:dimension,maintenance:dimension,safety:{...dimension,score:null},popularity:{...dimension,score:0}},
   popularity:{stars:0,downloads30d:null,pushedAt:null},
   recommendation:'适合整理资料', cautions:['先备份'], verdict:'装好后就可以整理笔记。',
@@ -28,7 +28,7 @@ const card = {
 const reasons = Object.fromEntries(Object.entries(card.dimensions).map(([key,value])=>[key,{reason:value.reason+' (en)'}]));
 const texts = {
   overview:{what:'Plugin',helps:'Organizes notes',howToStart:'Install from the market',who:'Note takers'},
-  oneLiner:'Organizes notes', unratedReason:null, dimensions:reasons,
+  oneLiner:'Organizes notes', shortReason:'Useful for anyone organizing notes; works right after install', unratedReason:null, dimensions:reasons,
   recommendation:'Good for notes', cautions:['Back up first'], verdict:'Install it to organize notes.',
   evidence:card.evidence.map(()=>({point:'Install guide'})), basisNote:null
 };
@@ -51,6 +51,8 @@ test('the rating card has six dimensions, a source language and no model total',
     {...card,dimensions:{...card.dimensions,onboarding:{...dimension,score:null}}},
     {...card,dimensions:(({usefulness,...rest})=>rest)(card.dimensions)},
     {...card,requestId:'private'},
+    {...card,shortReason:'一'.repeat(41)},
+    (({shortReason,...rest})=>rest)(card),
   ]) assert.equal(valid('ratingCard')(invalid),false,JSON.stringify(invalid));
   const unrated={...card,unratedReason:'没有安装说明',dimensions:{...card.dimensions,usefulness:{...useful,levels:null}}};
   assert.equal(valid('ratingCard')(unrated),true);
@@ -83,8 +85,8 @@ test('the bounded import batch has a closed envelope, carries cards and requires
 });
 
 test('list items may carry the rating summary with the platform total and translated short texts',()=>{
-  const summary={language:'zh',total:7.6,oneLiner:'整理笔记',recommendation:'适合整理资料',unratedReason:null,
-    translations:{en:{oneLiner:'Organizes notes',recommendation:'Good for notes',unratedReason:null}}};
+  const summary={language:'zh',total:7.6,oneLiner:'整理笔记',shortReason:'想整理笔记的人用得上',recommendation:'适合整理资料',unratedReason:null,
+    translations:{en:{oneLiner:'Organizes notes',shortReason:'Useful for note takers',recommendation:'Good for notes',unratedReason:null}}};
   assert.equal(valid('ratingSummary')(summary),true);
   assert.equal(valid('ratingSummary')({...summary,total:null,unratedReason:'资料不足'}),true);
   assert.equal(valid('detailItem')({...detail,rating,ratingSummary:summary}),true);

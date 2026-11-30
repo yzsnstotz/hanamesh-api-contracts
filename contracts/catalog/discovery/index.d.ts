@@ -60,6 +60,8 @@ export interface CatalogRatingCardV2 {
   readonly revision:string;
   readonly overview:{readonly what:string;readonly helps:string;readonly howToStart:string;readonly who:string};
   readonly oneLiner:string;
+  /** Catalog-card reason in the card language, at most 40 characters (owner 11-30). The detail keeps `recommendation`. */
+  readonly shortReason:string;
   /** null for a rated card. A rated card has usefulness levels and numeric onboarding, documentation and maintenance scores. */
   readonly unratedReason:string|null;
   readonly dimensions:CatalogRatingCardDimensions;
@@ -74,6 +76,8 @@ export interface CatalogRatingCardV2 {
 export interface CatalogRatingTextsV2 {
   readonly overview:CatalogRatingCardV2['overview'];
   readonly oneLiner:string;
+  /** A translation may exceed 40 characters (up to 120). */
+  readonly shortReason:string;
   readonly unratedReason:string|null;
   readonly dimensions:Readonly<Record<CatalogRatingDimensionId,{readonly reason:string}>>;
   readonly recommendation:string;
@@ -89,7 +93,7 @@ export interface CatalogRatingV2 extends Omit<CatalogRatingCardV2,'dimensions'> 
   readonly total:number|null;
   readonly translations:Readonly<Partial<Record<Locale,CatalogRatingTextsV2>>>;
 }
-export interface CatalogRatingSummaryTexts {readonly oneLiner:string;readonly recommendation:string;readonly unratedReason:string|null}
+export interface CatalogRatingSummaryTexts {readonly oneLiner:string;readonly shortReason:string;readonly recommendation:string;readonly unratedReason:string|null}
 /** List projection of a published card: platform total, short texts and their current translations. */
 export interface CatalogRatingSummaryV2 extends CatalogRatingSummaryTexts {
   readonly language:Locale;
