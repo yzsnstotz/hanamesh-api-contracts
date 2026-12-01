@@ -38,3 +38,10 @@ void [liveClaimMode,providerClaimStatus];
 
 const detailSignals:import('@hanamesh/api-contracts/catalog/query').CatalogDetailSignals={stars:null,npmDownloads30d:100,storeInstalls30d:null,checkedAt:'2026-11-27T07:20:00Z',unknownReasons:{stars:'not_observed',storeInstalls30d:'history_unavailable'}};
 void detailSignals;
+import type {CatalogHttpCard} from '@hanamesh/api-contracts/catalog/query';
+declare const card: CatalogHttpCard;
+const hanameshOfficial: boolean = card.hanameshOfficial;
+void hanameshOfficial;
+// @ts-expect-error the Indexer always emits the HanaMesh-channel official fact
+const missing: CatalogHttpCard = {...card, hanameshOfficial: undefined};
+void missing;

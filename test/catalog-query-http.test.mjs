@@ -130,3 +130,23 @@ test('sitemap reads a closed manifest or a generation-bound segment at the same 
   assert.equal(valid(page), true, JSON.stringify(valid.errors));
   assert.equal(valid({ ...page, items: [{ hanaId: after, lastmod: 'guessed' }] }), false);
 });
+
+test('catalog cards carry the Indexer-owned hanameshOfficial fact as a required boolean', () => {
+  const ajv = new Ajv({ strict: true });
+  ajv.addSchema(LOCALIZED_SCHEMA);
+  ajv.addSchema(DISCOVERY_SCHEMA);
+  ajv.addSchema(CATALOG_QUERY_SCHEMA);
+  const validate = ajv.compile({ $ref: `${CATALOG_QUERY_SCHEMA.$id}#/$defs/httpCard` });
+  const card = {
+    hanaId: '0192c7e8-0410-4000-8000-000000000003', displayName: 'HanaMesh 套件', githubRepo: 'yzsnstotz/hanamesh-usage',
+    repoSubdirectory: null, npmPackageName: '@hanamesh/usage', summary: { en: null, zh: null }, categories: [], keywords: [],
+    publisher: null, ownerPrincipalId: null, sourceLinks: [], channels: ['hanamesh', 'dsh'], installMethods: [],
+    oneClickInstall: { allowed: false, reason: null }, npmOwnership: null, browseOnlyReason: null, official: true, hanameshOfficial: true,
+  };
+  assert.equal(validate(card), true, JSON.stringify(validate.errors));
+  assert.equal(validate({ ...card, hanameshOfficial: false }), true, JSON.stringify(validate.errors));
+  const { hanameshOfficial, ...derived } = card;
+  assert.equal(validate(derived), false, String(hanameshOfficial));
+  assert.ok(validate.errors.some(error => error.keyword === 'required' && error.params.missingProperty === 'hanameshOfficial'));
+  assert.equal(validate({ ...card, hanameshOfficial: 'true' }), false);
+});

@@ -1,3 +1,7 @@
+# 0.33.0 candidate
+
+- `CatalogHttpCard.hanameshOfficial: boolean` (required): the Indexer's HanaMesh-channel official fact (four-piece suite), from the same `official_channel_members` authority as `official=true` with `channel=hanamesh|dsh`. Consumers (Host passes it through, Web displays it) no longer derive it from `sourceLinks` or `suite`. Breaking for 0.x consumers that build cards: Host must emit the field.
+
 # 0.32.0 candidate
 
 - Replace the published rating card v1 with v2 (no v1 reader): a sixth dimension `usefulness`, evidence section `usefulness`, a source `language` from the catalog locales, and per-locale `translations` of the card text.

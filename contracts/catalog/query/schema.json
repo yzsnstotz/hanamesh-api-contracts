@@ -913,6 +913,9 @@
         "official": {
           "type": "boolean"
         },
+        "hanameshOfficial": {
+          "type": "boolean"
+        },
         "suite": {
           "type": "object"
         },
@@ -974,7 +977,8 @@
         "installMethods",
         "oneClickInstall",
         "npmOwnership",
-        "browseOnlyReason"
+        "browseOnlyReason",
+        "hanameshOfficial"
       ],
       "additionalProperties": false
     },

@@ -147,6 +147,9 @@ export interface CatalogHttpCard {
   readonly ownerPrincipalId: string | null;
   readonly sourceLinks: readonly { readonly sourceId: string; readonly sourceRef: string; readonly sourceUrl: string; readonly lastSeenAt: string }[];
   readonly official?: boolean;
+  /** Indexer-owned: the card is in the HanaMesh channel's official set (the four-piece suite), the same authority as
+   * `official=true` with `channel=hanamesh|dsh`. Consumers display it as is and never derive it from sourceLinks. */
+  readonly hanameshOfficial: boolean;
   readonly channels: readonly CatalogChannel[];
   readonly installMethods: readonly CatalogHttpInstallMethod[];
   readonly oneClickInstall: { readonly allowed: boolean; readonly reason: string | null };
