@@ -4,6 +4,7 @@
 - List and detail discovery items may carry `hostRequirement` (`basis` manifest/undeclared, `requirement`, `declarations` of engine/peer/dependency ranges): the DSH host requirement of the first DSH install target whose manifest is known, per dsh-market `manifestFacts`/`deriveHostCompatibility` (verdict left to the client). Absent when unknown.
 - Catalog query `direction` (`desc` default, `asc`): every ranking sort can ascend (dsh-market SortDir). Unknown values stay last in both directions and HanaID stays the ascending tie-break; `sort=id` has no direction (`asc` is invalid). The direction is bound into the cursor.
 - List and detail discovery items may carry `screenshots`: 1–6 README preview images in ranked order (https on raw/user-images/camo.githubusercontent.com or github.com, no SVG), absent when the README has none. The Indexer extracts them from the README it already reads (dsh-market `extractReadmeImageCandidates`).
+- Observatory job declarations may carry `displayName`: the owning module's operator-facing job name in the nine site languages, unchanged from the Shared job-contracts declaration; absent on a job recorded before its module declared one.
 
 # 0.33.0 candidate
 
