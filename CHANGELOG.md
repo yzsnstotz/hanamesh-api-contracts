@@ -1,3 +1,7 @@
+# 0.34.0 candidate
+
+- List and detail discovery items may carry `screenshots`: 1–6 README preview images in ranked order (https on raw/user-images/camo.githubusercontent.com or github.com, no SVG), absent when the README has none. The Indexer extracts them from the README it already reads (dsh-market `extractReadmeImageCandidates`).
+
 # 0.33.0 candidate
 
 - `CatalogHttpCard.hanameshOfficial: boolean` (required): the Indexer's HanaMesh-channel official fact (four-piece suite), from the same `official_channel_members` authority as `official=true` with `channel=hanamesh|dsh`. Consumers (Host passes it through, Web displays it) no longer derive it from `sourceLinks` or `suite`. Breaking for 0.x consumers that build cards: Host must emit the field.

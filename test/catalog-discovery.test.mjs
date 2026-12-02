@@ -39,3 +39,15 @@ test('R423 pending ratification: projection watermarks and capped counts are exp
  assert.equal(validate('projection',{watermark:null,assessedAt:null,rulesVersion:'hanamesh-initial-v1',projectionAt:null}),true);
  assert.equal(validate('projection',{watermark:'-1',assessedAt:null,rulesVersion:'hanamesh-initial-v1',projectionAt:null}),false);
 });
+
+test('list and detail items may carry ranked README screenshots on GitHub image hosting only',()=>{
+ const shots=['https://raw.githubusercontent.com/o/r/HEAD/docs/shot.png','https://github.com/user-attachments/assets/0f1e2d3c','https://user-images.githubusercontent.com/1/2.gif'];
+ assert.equal(validate('listFields',{...sparse,screenshots:shots}),true);
+ assert.equal(validate('detailFields',{...sparse,reasons:[],screenshots:shots}),true);
+ assert.equal(validate('listFields',{...sparse,screenshots:Array.from({length:6},(_,i)=>'https://raw.githubusercontent.com/o/r/HEAD/'+i+'.png')}),true);
+ for(const invalid of [[],Array.from({length:7},(_,i)=>'https://raw.githubusercontent.com/o/r/HEAD/'+i+'.png'),[shots[0],shots[0]],
+  ['http://raw.githubusercontent.com/o/r/HEAD/a.png'],['https://img.shields.io/badge/a.png'],['https://raw.githubusercontent.com/o/r/HEAD/a b.png'],['https://raw.githubusercontent.com/'+'a'.repeat(2048)]])
+  assert.equal(validate('listFields',{...sparse,screenshots:invalid}),false,JSON.stringify(invalid));
+ const defs=schema().$defs;
+ for(const name of ['listFields','item','detailFields','detailItem'])assert.deepEqual(defs[name].properties.screenshots,{$ref:'#/$defs/screenshots'});
+});
