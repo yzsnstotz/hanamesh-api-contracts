@@ -51,3 +51,14 @@ test('list and detail items may carry ranked README screenshots on GitHub image 
  const defs=schema().$defs;
  for(const name of ['listFields','item','detailFields','detailItem'])assert.deepEqual(defs[name].properties.screenshots,{$ref:'#/$defs/screenshots'});
 });
+
+test('list and detail items may carry the DSH host requirement declarations, never a verdict',()=>{
+ const engine={basis:'manifest',requirement:'>=0.2.0-0',declarations:[{kind:'engine',range:'>=0.2.0-0'}]};
+ const peers={basis:'manifest',requirement:'^0.2.0 ∩ ^0.2.1',declarations:[{kind:'peer',package:'@deepseek-ai/dsh',range:'^0.2.0'},{kind:'dependency',package:'@deepseek-ai/dsh-settings',range:'^0.2.1'}]};
+ const undeclared={basis:'undeclared',requirement:null,declarations:[]};
+ for(const value of [engine,peers,undeclared]){assert.equal(validate('listFields',{...sparse,hostRequirement:value}),true,JSON.stringify(value));assert.equal(validate('detailFields',{...sparse,reasons:[],hostRequirement:value}),true);}
+ for(const invalid of [{...engine,status:'compatible'},{...engine,basis:'unavailable'},{...peers,declarations:[{kind:'peer',package:'cordis',range:'^4'}]},{...engine,declarations:[{kind:'engine',range:''}]},(({requirement,...rest})=>rest)(engine)])
+  assert.equal(validate('listFields',{...sparse,hostRequirement:invalid}),false,JSON.stringify(invalid));
+ const defs=schema().$defs;
+ for(const name of ['listFields','item','detailFields','detailItem'])assert.deepEqual(defs[name].properties.hostRequirement,{$ref:'#/$defs/hostRequirement'});
+});

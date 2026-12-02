@@ -13,3 +13,5 @@ void [schema,version,display,reason];
 const shots:readonly string[]|undefined=list.screenshots;
 const detailShots:readonly string[]|undefined=detail.screenshots;
 void [shots,detailShots];
+const host:string|null|undefined=list.hostRequirement?.requirement;
+void host;

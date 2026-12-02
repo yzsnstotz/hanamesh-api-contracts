@@ -658,6 +658,9 @@
         },
         "screenshots": {
           "$ref": "#/$defs/screenshots"
+        },
+        "hostRequirement": {
+          "$ref": "#/$defs/hostRequirement"
         }
       },
       "required": [
@@ -745,6 +748,9 @@
         },
         "screenshots": {
           "$ref": "#/$defs/screenshots"
+        },
+        "hostRequirement": {
+          "$ref": "#/$defs/hostRequirement"
         }
       },
       "required": [
@@ -829,6 +835,9 @@
         },
         "screenshots": {
           "$ref": "#/$defs/screenshots"
+        },
+        "hostRequirement": {
+          "$ref": "#/$defs/hostRequirement"
         }
       },
       "required": [
@@ -1111,6 +1120,9 @@
         },
         "screenshots": {
           "$ref": "#/$defs/screenshots"
+        },
+        "hostRequirement": {
+          "$ref": "#/$defs/hostRequirement"
         }
       },
       "required": [
@@ -2320,6 +2332,67 @@
         "maxLength": 2048,
         "pattern": "^https://(?:raw\\.githubusercontent\\.com|user-images\\.githubusercontent\\.com|camo\\.githubusercontent\\.com|github\\.com)/[^\\s]*$"
       }
+    },
+    "hostRequirement": {
+      "description": "DSH host requirement of the first DSH install target with a known manifest (dsh-market 18004a1 discovery-compatibility manifestFacts + deriveHostCompatibility declarations; the compatible/incompatible verdict depends on the viewer's DSH and stays with the client). An explicit engines.dsh supersedes @deepseek-ai/dsh* peers; dsh* dependencies are always listed; requirement joins the unique ranges with ' ∩ '. Absent when the manifest is unknown.",
+      "type": "object",
+      "properties": {
+        "basis": {
+          "enum": [
+            "manifest",
+            "undeclared"
+          ]
+        },
+        "requirement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16640
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "declarations": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "engine",
+                  "peer",
+                  "dependency"
+                ]
+              },
+              "package": {
+                "type": "string",
+                "pattern": "^@deepseek-ai/dsh(?:-|$)",
+                "maxLength": 214
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "kind",
+              "range"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "basis",
+        "requirement",
+        "declarations"
+      ],
+      "additionalProperties": false
     },
     "ratingBatch": {
       "type": "object",

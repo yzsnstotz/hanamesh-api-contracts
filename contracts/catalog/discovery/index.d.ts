@@ -17,7 +17,11 @@ export interface DiscoveryFeatured {readonly domainId:string;readonly rank:numbe
 export interface DiscoveryProjection {readonly watermark:string|null;readonly assessedAt:string|null;readonly rulesVersion:'hanamesh-initial-v1';readonly projectionAt:string|null}
 export interface DiscoveryListFields {readonly projection:DiscoveryProjection;readonly domainIds:readonly string[];readonly subdivisions:readonly string[];readonly taxonomyVersion:'hanamesh-discovery-taxonomy-v1';readonly overview:DiscoveryOverview|null;readonly score:DiscoveryScore;readonly trustBadges:readonly DiscoveryTrustBadge[];readonly featured:readonly DiscoveryFeatured[];readonly similarGroup:DiscoverySimilarGroup|null;readonly ratingSummary?:CatalogRatingSummaryV2;
  /** README preview images, ranked, 1–6 GitHub-hosted https URLs (no SVG); absent when the README has none. Cards show the first three. */
- readonly screenshots?:readonly string[]}
+ readonly screenshots?:readonly string[];
+ /** DSH host requirement (dsh-market manifestFacts declarations); absent when the install manifest is unknown. The client decides compatibility with its DSH. */
+ readonly hostRequirement?:CatalogHostRequirement}
+export interface CatalogHostDeclaration {readonly kind:'engine'|'peer'|'dependency';readonly package?:string;readonly range:string}
+export interface CatalogHostRequirement {readonly basis:'manifest'|'undeclared';readonly requirement:string|null;readonly declarations:readonly CatalogHostDeclaration[]}
 export interface DiscoveryReason {readonly text:LocalizedText;readonly evidence:readonly DiscoveryEvidence[]}
 /** Recommendation reasons never appear in list/search DTOs. */
 export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingV2}
