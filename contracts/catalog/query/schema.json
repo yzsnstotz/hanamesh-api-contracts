@@ -162,6 +162,13 @@
             "trending"
           ]
         },
+        "direction": {
+          "description": "Sort direction (dsh-market SortDir). desc (default) = most/newest/best first; asc = least/oldest first. Unknown values stay last in both directions; HanaID is the ascending tie-break. id has no direction.",
+          "enum": [
+            "desc",
+            "asc"
+          ]
+        },
         "official": {
           "const": true
         },
@@ -243,6 +250,20 @@
         "limit"
       ],
       "additionalProperties": false,
+      "not": {
+        "required": [
+          "sort",
+          "direction"
+        ],
+        "properties": {
+          "sort": {
+            "const": "id"
+          },
+          "direction": {
+            "const": "asc"
+          }
+        }
+      },
       "dependentRequired": {
         "subdivision": [
           "domain"

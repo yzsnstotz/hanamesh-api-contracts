@@ -2,6 +2,7 @@ import schema from './schema.json' with {type:'json'};
 export const CATALOG_QUERY_SCHEMA=schema;
 export const CATALOG_QUERY_SORTS=Object.freeze(["relevance", "popular", "latest", "stars", "downloads", "id", "trending"]);
 export const CATALOG_QUERY_MODES=Object.freeze(['keyword','hybrid','names']);
+export const CATALOG_QUERY_DIRECTIONS=Object.freeze(['desc','asc']);
 export const CATALOG_QUERY_HTTP_PATH = '/v1/host/catalog/query';
 export const CATALOG_READINESS_HTTP_PATH = '/v1/host/catalog/readiness';
 export const CATALOG_BOARD_CHANGES_HTTP_PATH = '/v1/indexer/community/board-changes';
@@ -81,6 +82,7 @@ export function decodeCatalogQueryParams(params) {
     query[key] = key === 'limit' ? positiveInteger(value, key) : value;
   }
   if (!CATALOG_QUERY_SORTS.includes(query.sort) || !CATALOG_QUERY_MODES.includes(query.searchMode)
+      || (query.direction !== undefined && (!CATALOG_QUERY_DIRECTIONS.includes(query.direction) || (query.sort === 'id' && query.direction === 'asc')))
       || query.limit === undefined || query.limit > queryProperties.limit.maximum
       || (query.after !== undefined && page !== undefined)
       || (query.searchMode === 'names' && page !== undefined && page !== 1)) {

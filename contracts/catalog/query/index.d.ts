@@ -2,8 +2,11 @@ import type {DiscoveryListFields} from '../discovery/index.js';
 
 export type CatalogQuerySort='relevance'|'popular'|'latest'|'stars'|'downloads'|'id'|'trending';
 export type CatalogQueryMode='keyword'|'hybrid'|'names';
+export type CatalogQueryDirection='desc'|'asc';
 export interface CatalogQuery {
- readonly ranking?:'plugins';readonly q?:string;readonly searchMode:CatalogQueryMode;readonly sort:CatalogQuerySort;readonly official?:true;
+ readonly ranking?:'plugins';readonly q?:string;readonly searchMode:CatalogQueryMode;readonly sort:CatalogQuerySort;
+ /** desc (default) = most/newest/best first; asc = least/oldest first; unknown values last in both; not with sort 'id'. */
+ readonly direction?:CatalogQueryDirection;readonly official?:true;
  readonly categories?:readonly string[];readonly source?:string;readonly claim?:'claimed'|'unclaimed';readonly repo?:string;
  /** Exact case-insensitive GitHub owner logins: a nonempty OR-set of at most20 raw entries. */
  readonly repoOwner?:readonly string[];
@@ -43,6 +46,7 @@ export interface CatalogQueryNames {readonly items:readonly {readonly hanaId:str
 export declare const CATALOG_QUERY_SCHEMA:Readonly<Record<string,unknown>>;
 export declare const CATALOG_QUERY_SORTS:readonly CatalogQuerySort[];
 export declare const CATALOG_QUERY_MODES:readonly CatalogQueryMode[];
+export declare const CATALOG_QUERY_DIRECTIONS:readonly CatalogQueryDirection[];
 export declare const CATALOG_QUERY_HTTP_PATH: '/v1/host/catalog/query';
 export declare const CATALOG_READINESS_HTTP_PATH: '/v1/host/catalog/readiness';
 export declare const CATALOG_BOARD_CHANGES_HTTP_PATH: '/v1/indexer/community/board-changes';

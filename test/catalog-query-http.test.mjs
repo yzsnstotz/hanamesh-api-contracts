@@ -150,3 +150,19 @@ test('catalog cards carry the Indexer-owned hanameshOfficial fact as a required 
   assert.ok(validate.errors.some(error => error.keyword === 'required' && error.params.missingProperty === 'hanameshOfficial'));
   assert.equal(validate({ ...card, hanameshOfficial: 'true' }), false);
 });
+
+test('sort direction is an optional desc/asc selector on every ranking sort, never on id', () => {
+  const ajv = new Ajv({strict:true}); ajv.addSchema(LOCALIZED_SCHEMA); ajv.addSchema(DISCOVERY_SCHEMA); ajv.addSchema(CATALOG_QUERY_SCHEMA);
+  const valid = ajv.getSchema(CATALOG_QUERY_SCHEMA.$id + '#/$defs/query');
+  for (const sort of ['relevance', 'popular', 'latest', 'stars', 'downloads', 'trending']) for (const direction of ['desc', 'asc']) {
+    const value = { ...query, sort, direction };
+    assert.equal(valid(value), true, JSON.stringify(value));
+    assert.deepEqual(decodeCatalogQueryParams(encodeCatalogQueryParams(value)), { query: value });
+  }
+  assert.equal(valid({ ...query, sort: 'id', direction: 'desc' }), true);
+  for (const bad of [{ sort: 'id', direction: 'asc' }, { direction: 'up' }, { direction: 'ASC' }]) {
+    assert.equal(valid({ ...query, ...bad }), false, JSON.stringify(bad));
+    assert.throws(() => encodeCatalogQueryParams({ ...query, ...bad }), RangeError, JSON.stringify(bad));
+  }
+  assert.throws(() => decodeCatalogQueryParams(new URLSearchParams('sort=latest&searchMode=keyword&limit=24&direction=asc&direction=desc')), RangeError);
+});
