@@ -1316,6 +1316,69 @@
             "maxLength": 128
           }
         },
+        "displayName": {
+          "type": "object",
+          "description": "The owning module's operator-facing job name in the nine site languages; absent on a job recorded before the module declared it.",
+          "additionalProperties": false,
+          "required": [
+            "zh",
+            "en",
+            "ja",
+            "pt-BR",
+            "es",
+            "ko",
+            "vi",
+            "id",
+            "ru"
+          ],
+          "properties": {
+            "zh": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ja": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ko": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "vi": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ru": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        },
         "resources": {
           "type": "array",
           "maxItems": 3,

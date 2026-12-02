@@ -12,3 +12,9 @@ test('N9 missing history is pending/unknown, with null timestamps and failure co
 test('N9 rejects exception payloads and unbounded result lists',()=>{for(const change of [j=>{j.results[0].stack='PRIVATE';},j=>{j.results=Array.from({length:101},()=>result);},j=>{j.results[0].outcome='progress';},j=>{j.results[0].reports[0].prompt='PRIVATE';}]){const v=body();change(v.health[0].value.jobHistory.jobs[0]);assert.equal(validate(v),false);}});
 
 test('N9 cron jobs preserve exact public identity and schedule without inventing a health interval',()=>{const v=body(),j=v.health[0].value.jobHistory.jobs[0];Object.assign(j,{jobName:'search_miss_weekly',healthIntervalMs:null,status:'unknown',declaration:{tags:[],resources:[],schedule:{pattern:'0 2 * * 1',start:'scheduled',healthIntervalMs:null,options:{protect:true,timezone:'UTC'}}}});assert.equal(validate(v),true,JSON.stringify(validate.errors));j.healthIntervalMs=0;assert.equal(validate(v),false);});
+test('OPX2 a job carries its module-declared name in all nine site languages, or none when recorded before',()=>{const v=body(),j=v.health[0].value.jobHistory.jobs[0];const name={zh:'语义向量同步',en:'Semantic vector sync',ja:'セマンティックベクトルの同期','pt-BR':'Sincronização de vetores semânticos',es:'Sincronización de vectores semánticos',ko:'시맨틱 벡터 동기화',vi:'Đồng bộ vector ngữ nghĩa',id:'Sinkronisasi vektor semantik',ru:'Синхронизация семантических векторов'};
+ j.declaration={tags:[],resources:['db'],displayName:name};assert.equal(validate(v),true,JSON.stringify(validate.errors));
+ j.declaration={tags:[],resources:['db']};assert.equal(validate(v),true,JSON.stringify(validate.errors));
+ const {ru,...eight}=name;j.declaration={tags:[],resources:['db'],displayName:eight};assert.equal(validate(v),false);
+ j.declaration={tags:[],resources:['db'],displayName:{...name,fr:'x'}};assert.equal(validate(v),false);
+ j.declaration={tags:[],resources:['db'],displayName:{...name,en:''}};assert.equal(validate(v),false);});
