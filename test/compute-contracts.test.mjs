@@ -13,7 +13,7 @@ const unavailable = {state: 'unavailable', value: null};
 const event = {
   deviceId: 'a'.repeat(43), hanaRef: '@fixture/plugin', action: 'compute',
   occurredAt: '2026-12-03T00:00:00.000Z', eventId: '10000000-0000-4000-8000-000000000001',
-  nonce: 'g10000000-0000-4000-8000-000000000002.compute',
+  nonce: 'fixtureComputeDeviceNonce',
   channel: 'dsh', signature: 'A'.repeat(86),
   compute: {
     useEventId: '10000000-0000-4000-8000-000000000003', provider: 'fixture', model: 'fixture/model',
@@ -25,11 +25,13 @@ const event = {
 test('compute wire schema couples v2 attribution and self-reported evidence', () => {
   assert.equal(schema, USAGE_COMPUTE_EVENT_SCHEMA);
   assert.equal(validate(event), true, JSON.stringify(validate.errors));
-  const agent = {...event, channel: 'codex', feature: 'skill:fixture', success: null};
+  const agent = {...event, channel: 'codex', feature: 'skill:fixture', success: null,
+    nonce: 'g10000000-0000-4000-8000-000000000002.compute'};
   assert.equal(validate(agent), true, JSON.stringify(validate.errors));
   for (const invalid of [
     {...event, receipt: {}},
     {...event, channel: 'claude'},
+    {...agent, nonce: event.nonce},
     {...agent, remotePluginId: 'fixture'},
     {...event, evidence: {...event.evidence, level: 'vcn-verified'}},
     {...event, compute: {...event.compute, cacheWrite5mTokens: reported(2)}},
