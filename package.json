@@ -114,6 +114,7 @@
       "types": "./contracts/custody/points-compute/index.d.ts",
       "default": "./contracts/custody/points-compute/index.js"
     },
+    "./custody/points-compute/price-book.fixture.json": "./contracts/custody/points-compute/price-book.fixture.json",
     "./usage/compute/event.schema.json": "./contracts/usage/compute/event.schema.json"
   },
   "files": [

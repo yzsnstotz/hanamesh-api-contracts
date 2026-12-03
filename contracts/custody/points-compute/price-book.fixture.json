@@ -1,0 +1,32 @@
+{
+  "modelKey": {
+    "provider": "fixture",
+    "model": "metered"
+  },
+  "unknownModelKey": {
+    "provider": "fixture",
+    "model": "unknown"
+  },
+  "liteLlm": {
+    "metered": {
+      "litellm_provider": "fixture",
+      "mode": "chat",
+      "input_cost_per_token": 5.0000000000000004e-8,
+      "output_cost_per_token": 0.000003,
+      "cache_read_input_token_cost": 0,
+      "cache_creation_input_token_cost": 0.00000025,
+      "cache_creation_input_token_cost_above_1hr": 0.0000004
+    }
+  },
+  "approvedPrice": {
+    "version": "8775c70ec546149a419c8280e3047b6db7a4a037b18df8622b99a39ace0eaeb4",
+    "usdPerMillion": {
+      "inputTokens": "0.050000000000000004",
+      "cacheWriteTokens": null,
+      "cacheWrite5mTokens": "0.25",
+      "cacheWrite1hTokens": "0.4",
+      "cacheReadTokens": "0",
+      "outputTokens": "3"
+    }
+  }
+}
