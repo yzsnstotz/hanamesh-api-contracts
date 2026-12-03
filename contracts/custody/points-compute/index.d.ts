@@ -26,22 +26,14 @@ export interface ComputeDiminishingExponents {
   readonly use: number;
   readonly compute: number;
 }
-export type ComputePriceFact =
-  | {readonly status: 'priced'; readonly priceVersion: string; readonly usd: number}
-  | {readonly status: 'pending-pricing'; readonly priceVersion: string | null; readonly usd: 0};
-
-export interface ComputeModelKey {
-  readonly provider: string;
-  readonly model: string;
-}
-export type ComputePriceCategory = 'inputTokens' | 'cacheWriteTokens' | 'cacheWrite5mTokens' |
-  'cacheWrite1hTokens' | 'cacheReadTokens' | 'outputTokens';
-export interface ComputePrice {
-  /** SHA-256 of the approved, normalized price book. */
-  readonly version: string;
-  /** USD per million tokens. Decimal text, up to 18 digits on each side of the decimal point. */
-  readonly usdPerMillion: Readonly<Record<ComputePriceCategory, string | null>>;
-}
-export interface ComputePriceReader<WriteContext> {
-  lookupComputePrice(model: ComputeModelKey, context: WriteContext): Promise<ComputePrice | null>;
+export type ComputePriceQuote =
+  | {readonly status: 'priced'; readonly priceVersion: string; readonly usdMicros: number}
+  | {readonly status: 'unpriced'; readonly priceVersion: string | null; readonly usdMicros: 0};
+export type ComputeQuoteInput = Pick<UsageCompute, 'provider' | 'model' | 'inputTokens' | 'cacheWriteTokens' |
+  'cacheWrite5mTokens' | 'cacheWrite1hTokens' | 'cacheReadTokens' | 'outputTokens'>;
+export interface ComputePricing<WriteContext> {
+  /** USD microdollars, rounded half-up once for the full event. */
+  quote(measurements: ComputeQuoteInput, options: {
+    readonly context: WriteContext; readonly priceVersion?: string;
+  }): Promise<ComputePriceQuote>;
 }

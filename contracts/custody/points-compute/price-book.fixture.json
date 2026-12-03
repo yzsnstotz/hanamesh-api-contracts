@@ -28,5 +28,33 @@
       "cacheReadTokens": "0",
       "outputTokens": "3"
     }
-  }
+  },
+  "quoteCases": [
+    {
+      "name": "split cache writes",
+      "input": {
+        "provider": "fixture",
+        "model": "metered",
+        "inputTokens": {"state": "reported", "value": 2},
+        "cacheWriteTokens": {"state": "reported", "value": 2},
+        "cacheWrite5mTokens": {"state": "reported", "value": 1},
+        "cacheWrite1hTokens": {"state": "reported", "value": 1},
+        "cacheReadTokens": {"state": "reported", "value": 10},
+        "outputTokens": {"state": "reported", "value": 1}
+      },
+      "expected": {"status": "priced", "priceVersion": "8775c70ec546149a419c8280e3047b6db7a4a037b18df8622b99a39ace0eaeb4", "usdMicros": 4}
+    },
+    {
+      "name": "unknown model",
+      "input": {
+        "provider": "fixture",
+        "model": "unknown",
+        "inputTokens": {"state": "reported", "value": 2},
+        "cacheWriteTokens": {"state": "reported", "value": 0},
+        "cacheReadTokens": {"state": "reported", "value": 0},
+        "outputTokens": {"state": "reported", "value": 0}
+      },
+      "expected": {"status": "unpriced", "priceVersion": "8775c70ec546149a419c8280e3047b6db7a4a037b18df8622b99a39ace0eaeb4", "usdMicros": 0}
+    }
+  ]
 }
