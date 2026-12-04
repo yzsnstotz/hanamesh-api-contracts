@@ -88,3 +88,5 @@ and Host composes those public ports. API 0.30.0 adds an exact issuance total an
 
 - [Issuance quotes and point phases](docs/custody-issuance-quote.md)
 - [Pending registration and deadline notices](docs/custody-release-notice.md)
+
+Bound-device account views and Market installation failure categories: [device account reads](docs/device-account-reads.md).

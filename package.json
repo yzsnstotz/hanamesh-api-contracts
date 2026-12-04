@@ -105,7 +105,15 @@
       "default": "./contracts/ops/observatory/snapshots/index.js"
     },
     "./ops/observatory/snapshots/coverage.schema.json": "./contracts/ops/observatory/snapshots/coverage.schema.json",
-    "./ops/observatory/snapshots/settlement.schema.json": "./contracts/ops/observatory/snapshots/settlement.schema.json"
+    "./ops/observatory/snapshots/settlement.schema.json": "./contracts/ops/observatory/snapshots/settlement.schema.json",
+    "./identity/account-view": {
+      "types": "./contracts/identity/account-view/index.d.ts",
+      "default": "./contracts/identity/account-view/index.js"
+    },
+    "./host/install-confirmation": {
+      "types": "./contracts/host/install-confirmation/index.d.ts",
+      "default": "./contracts/host/install-confirmation/index.js"
+    }
   },
   "files": [
     "index.js",
