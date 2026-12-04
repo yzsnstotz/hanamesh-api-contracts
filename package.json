@@ -144,7 +144,10 @@
     "docs/custody-issuance-quote.md",
     "contracts/custody/release-notice",
     "docs/custody-release-notice.md",
-    "docs/ops-companions.md"
+    "docs/ops-companions.md",
+    "contracts/identity/account-view",
+    "contracts/host/install-confirmation",
+    "docs/device-account-reads.md"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs && tsc -p test/tsconfig.json",
