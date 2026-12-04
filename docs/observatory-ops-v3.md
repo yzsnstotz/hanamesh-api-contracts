@@ -11,11 +11,11 @@
 | 设计根id | 指标 | 设计区块 | wire section / value类型 | 精确投影id / 来源 | 未获事实时 |
 |---|---|---|---|---|---|
 | `rev.launch` | 发币手续费 | income | income / ObservatoryIncome | `rev.launch` → custody.未供给有界端口 | pending |
-| `rev.mesh` | 曲线交易费·平台0.6% | income | income / ObservatoryIncome | `rev.mesh` → registry.未供给有界端口 | pending |
+| `rev.mesh` | 曲线交易费·平台0.6% | income | income / ObservatoryIncome | `rev.mesh` → registry.readRevenueStats | pending |
 | `rev.split` | 服务商结算·平台分成 | income | income / ObservatoryIncome | `rev.split` → revenue-router.未供给有界端口 | pending |
-| `rev.hana` | 曲线交易费·Hana专户代管0.4% | income | income / ObservatoryIncome | `rev.hana` → registry.未供给有界端口 | pending |
+| `rev.hana` | 曲线交易费·Hana专户代管0.4% | income | income / ObservatoryIncome | `rev.hana` → registry.readRevenueStats | pending |
 | `rev.protocolFee` | HanaSwap协议费0.05% | income | income / ObservatoryIncome | `rev.protocolFee` → chain.readPositions | pending |
-| `rev.reserve` | 平台储备代币·资产 | income | income / ObservatoryIncome | `rev.reserve` → registry.未供给有界端口 | pending |
+| `rev.reserve` | 平台储备代币·资产 | income | income / ObservatoryIncome | `rev.reserve` → registry.readPlatformReserves | pending |
 | `rev.fiat` | 法币收入 | income | income / ObservatoryIncome | `rev.fiat` → 未实现模块.未供给有界端口 | pending |
 | `exp.ai` | OpenAI本月花费及硬顶 | spending | spending / ObservatorySpending; parameters / ObservatoryParameter | `exp.ai` → ai.budgetSnapshot/usageSummary; `exp.ai.limit` → ai.budgetSnapshot | pending |
 | `exp.ai.use` | OpenAI按用途拆分 | spending | spending / ObservatorySpending | `exp.ai.use.<providerCategoryId>` → ai.未供给有界端口 | pending |
@@ -31,7 +31,7 @@
 | `svc.search` | 搜索次数与无结果率 | people | people / ObservatoryPeople | `svc.search.keyword` → host.readSearchAnalytics; `svc.search.semantic` → host.readSearchAnalytics | pending |
 | `svc.ai` | AI展示与点击次数 | people | people / ObservatoryPeople | `svc.ai.display.<taskId>` → ai.usageSummary; `svc.ai.click.<taskId>` → ai.usageSummary | pending |
 | `svc.issue` | 已发币插件数 | people | people / ObservatoryPeople | `svc.issue` → registry.未供给有界端口 | pending |
-| `svc.issue.p` | 发币人数与交易人数 | people | people / ObservatoryPeople | `svc.issue.p.issuers` → registry.未供给有界端口; `svc.issue.p.traders` → registry.未供给有界端口 | pending |
+| `svc.issue.p` | 发币人数与交易人数 | people | people / ObservatoryPeople | `svc.issue.p.issuers` → registry.readMarketPeopleStats; `svc.issue.p.traders` → registry.readMarketPeopleStats | pending |
 | `svc.points` | 积分与成功空投领取 | people | people / ObservatoryPeople | `svc.points.positive` → custody.readPointsStats; `svc.points.claimants` → custody.readPointsStats; `svc.points.claims` → custody.readPointsStats | pending |
 | `svc.comm` | 社区帖子、作者与今日帖子 | people | people / ObservatoryPeople | `svc.comm.posts` → community-site.GET /hm/community-site/stats; `svc.comm.authors` → community-site.GET /hm/community-site/stats; `svc.comm.today` → community-site.GET /hm/community-site/stats | pending |
 | `svc.claim` | 作者认领率 | people | people / ObservatoryPeople | `svc.claim` → registry.未供给有界端口 | pending |
@@ -48,7 +48,7 @@
 
 JSON的每个`projections[].fields`是该value的结构说明，类型定义是`index.d.ts`，响应与贡献schema保持封闭：
 
-- `rev.*`：`ObservatoryIncome{accounting,amounts,window?,series?,protocolFees?}`；代管、资产与收入分开。`rev.protocolFee`的LP页是持仓/未铸/可提取资产，不称累计现金收入。
+- `rev.*`：`ObservatoryIncome{accounting,amounts,window?,series?,protocolFees?,reservePage?}`；代管、资产与收入分开。`rev.protocolFee`的LP页是持仓/未铸/可提取资产，不称累计现金收入。
 - `exp.ai`的actual/reserved/unknown分别是`amounts/reserved/unknown`；硬顶单列`exp.ai.limit`参数。全局/设计五类用途聚合尚缺模块声明时保持pending，不由Host汇总14任务。`exp.gas.receipts`只是显式hash辅助页，不能把根`exp.gas`的全平台日账单变成available。
 - `ppl.dau.day/week`：各自`unit=people,count,window,series`，本周count必须是模块独立union，不能sum(day)。`svc.install.p`是**7个完整UTC日**的独立安装人数并集，查询`action=install`；不是90天或累计装过人数。不同时间/渠道的匿名活跃设备仍是devices扩展项，不替代`ppl.dev`的全部登记/未绑定设备。
 - `ppl.dev.total/unbound`、`svc.issue.p.issuers/traders`、`svc.points.positive/claimants/claims`、`svc.comm.posts/authors/today`、`svc.agent.total/claimed`分别按JSON列出的unit/count/window给出；不能将混合单位塞进breakdown，不能由金额/钱包/凭证推人数或次数。没有原始事实的项pending。
@@ -78,3 +78,13 @@ JSON的每个`projections[].fields`是该value的结构说明，类型定义是`
 ```
 
 以上例子是序列化形状，不是模块安装、权限授予、数据回填或已完成Host接线的证明。
+
+## Registry 市场后台
+
+管理员读 `GET /v1/registry/market/revenue-stats`。默认请求截至次日 UTC 零点的 90 个日桶，最终窗口截止于 Indexer 已确认区块的下一秒。可显式给 UTC 零点的 `from`、`to`，左闭右开，最多 90 天，`granularity` 仅支持 `day`。金额为按链、报价代币地址及精度分开的整数最小单位。mesh 为平台收入，Hana 份额为代管。空的已覆盖窗口返回空金额，缺失水位返回 pending。
+
+`GET /v1/registry/market/platform-reserves` 返回 `ObservatoryPlatformReservePage`。每页最多 32 个已发行代币，`limit` 默认 32。续页提交上页的 `nextCursor` 和同样的 `limit`。游标锚定已确认区块。回滚使锚失效时返回 409，调用方可重新取首页。总分配、已转出、剩余余额分别给出。线报只包含首页。
+
+`GET /v1/registry/market/people-stats` 共用交易费的 UTC 窗口。统计在同一链上锚的发行和交易，按一次 Identity 查询的已登记归属去重。曲线以事件 account 为准，池交易以 transaction-from 为准。交易总人数跨两种场所另去重。日数不可相加得窗口人数。未知地址通过 `walletCoverage` 表达，所有地址均无规范账户时该项 pending，超出有界容量时整项 pending。
+
+三个读口可传 `deploymentId`。只有一个市场部署时可省略。线报采用这个由 Host 正常组成的单市场部署。
