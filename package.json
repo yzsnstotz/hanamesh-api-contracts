@@ -113,6 +113,10 @@
     "./host/install-confirmation": {
       "types": "./contracts/host/install-confirmation/index.d.ts",
       "default": "./contracts/host/install-confirmation/index.js"
+    },
+    "./registry/personal": {
+      "types": "./contracts/registry/personal/index.d.ts",
+      "default": "./contracts/registry/personal/index.js"
     }
   },
   "files": [
@@ -147,7 +151,8 @@
     "docs/ops-companions.md",
     "contracts/identity/account-view",
     "contracts/host/install-confirmation",
-    "docs/device-account-reads.md"
+    "docs/device-account-reads.md",
+    "contracts/registry/personal"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs && tsc -p test/tsconfig.json",
