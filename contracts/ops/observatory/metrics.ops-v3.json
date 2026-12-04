@@ -81,12 +81,11 @@
           ],
           "supply": {
             "module": "revenue-router",
-            "port": null,
-            "status": "pending",
-            "missing": "Use the owning bounded settlement aggregate when formally adopted; listEntries without LIMIT is not a source."
+            "port": "readSettlementRevenue",
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a selected ledger currency and the Router daily job's complete materialization."
         }
       ]
     },
@@ -301,9 +300,9 @@
           ],
           "supply": {
             "module": "chain",
-            "port": null,
+            "port": "readPlatformGasStats",
             "status": "pending",
-            "missing": "N7 whole-platform daily/history aggregate has not been supplied; no chain sweep or known-hash page may substitute."
+            "missing": "Requires a complete canonical payer transaction index; a known-hash page is not a source."
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -722,11 +721,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Positive-balance cumulative aggregate is not implemented; published port explicitly returns pending."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a Custody canonical balance snapshot."
         },
         {
           "id": "svc.points.claimants",
@@ -739,11 +737,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Confirmed successful claim facts missing; voucher/prepare/claimed amount is not this count."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a covered confirmed Distributor log window and canonical entitlement ownership."
         },
         {
           "id": "svc.points.claims",
@@ -756,11 +753,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Confirmed claim-event source missing; do not infer event count from money."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a covered confirmed Distributor log window."
         }
       ]
     },
