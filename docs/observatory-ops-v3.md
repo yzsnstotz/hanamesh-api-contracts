@@ -85,6 +85,6 @@ JSON的每个`projections[].fields`是该value的结构说明，类型定义是`
 
 `GET /v1/registry/market/platform-reserves` 返回 `ObservatoryPlatformReservePage`。每页最多 32 个已发行代币，`limit` 默认 32。续页提交上页的 `nextCursor` 和同样的 `limit`。游标锚定已确认区块。回滚使锚失效时返回 409，调用方可重新取首页。总分配、已转出、剩余余额分别给出。线报只包含首页。
 
-`GET /v1/registry/market/people-stats` 共用交易费的 UTC 窗口。统计在同一链上锚的发行和交易，按一次 Identity 查询的已登记归属去重。曲线以事件 account 为准，池交易以 transaction-from 为准。交易总人数跨两种场所另去重。日数不可相加得窗口人数。未知地址通过 `walletCoverage` 表达，所有地址均无规范账户时该项 pending，超出有界容量时整项 pending。
+`GET /v1/registry/market/people-stats` 共用交易费的 UTC 窗口。统计在同一链上锚的发行和交易，按一次 Identity 查询中的有效规范账户去重。已解绑钱包保留原账户归属，停用账户及无归属的钱包归为未解析。曲线以事件 account 为准，池交易以 transaction-from 为准。交易总人数跨两种场所另去重。日数不可相加得窗口人数。未知地址通过 `walletCoverage` 表达，所有地址均无规范账户时该项 pending，超出有界容量时整项 pending。
 
 三个读口可传 `deploymentId`。只有一个市场部署时可省略。线报采用这个由 Host 正常组成的单市场部署。
