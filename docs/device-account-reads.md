@@ -10,10 +10,10 @@ or session fails authentication. Account responses are private and not cached.
 
 | Owner | HTTP routes accepting bound device signatures | Response |
 |---|---|---|
-| Custody | GET `/v1/custody/me/{ledger,balance,intents,points-airdrops,pending-operations,issuer-rewards}` | Same response and query fields as the browser view. |
+| Custody | GET `/v1/custody/me/{ledger,balance,intents,points-airdrops,pending-operations,issuer-rewards}` | Same response as the browser view. Ledger accepts `hanaId` and `direction=asc|desc`; the latest six use `direction=desc&limit=6`. |
 | Custody | GET `/v1/custody/boost/me`, GET `/v1/custody/releases/pending-registration/me` | Boost cards and pending registration notices. |
 | Custody | POST `/v1/custody/boost/promotions/:promotionId/claim` | Body `{}`; existing eligibility, verified-email and once-per-account rules. The result is the card grant. |
-| Custody via Host | GET `/v1/host/release-claims` and GET `/v1/host/release-claims/targets/:protocol/:chainId/:deploymentId/:release/hanas/:hanaId/requests/:requestId` | Release rights and eligibility, with the existing account and deployment boundaries. |
+| Custody via Host | GET `/v1/host/release-claims` and GET `/v1/host/release-claims/targets/:protocol/:chainId/:deploymentId/:release/hanas/:hanaId/requests/:requestId` | Release rights and eligibility, with the existing account and deployment boundaries. A signed discovery page can be empty and still carry a `nextCursor`; continue until the cursor is null. |
 | Identity | GET `/v1/identity/me/{devices,agents,wallets,wallets/attached-addresses}` | Same response as the browser view. |
 | Identity | POST `/v1/identity/me/agents/revoke` | Body `{agentId}`; result `{agent}`. The Agent must belong to the verified account. |
 | Identity | GET `/v1/identity/me` | Existing `principal` represents the authenticated subject. A bound device additionally receives `account: {principalId, displayName}`. |
