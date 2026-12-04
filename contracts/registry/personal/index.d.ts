@@ -35,3 +35,17 @@ export interface RegistrySetFollowing {
 
 export type RegistrySetSavedResult = RegistrySetSaved & {readonly durability: 'committed'};
 export type RegistrySetFollowingResult = RegistrySetFollowing & {readonly durability: 'committed'};
+
+export type RegistryAuthorFollowingState =
+  | {
+      readonly status: 'known';
+      readonly following: boolean;
+      readonly authorPrincipalId: string;
+      readonly revision: string | null;
+      readonly recordedAt: string | null;
+    }
+  | {
+      readonly status: 'unavailable';
+      readonly following: null;
+      readonly code: 'AUTH_REQUIRED' | 'AUTHOR_UNCLAIMED';
+    };

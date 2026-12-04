@@ -3,14 +3,18 @@
 Browser requests use the current session and the existing Origin checks. Native clients sign the HTTP method,
 concrete pathname, timestamp, fresh nonce and SHA-256 of the outgoing body as
 specified by the existing Identity device-auth protocol. The pathname excludes
-the query string. Signed writes carry the exact JSON bytes sent on the wire. A device client may omit Origin. If present it must be trusted.
-The owning module validates the credential and resolves the account; a client
-does not submit an account selector. A request without a valid bound device
-or session fails authentication. Account responses are private and not cached.
+the query string. Signed writes carry the exact JSON bytes sent on the wire. A
+device client may omit Origin on signed writes. A supplied write Origin must be
+trusted. The owning module validates the credential and resolves the account.
+Clients send no account selector. Personal account reads require a valid session
+or a bound device, with the device-local Usage behavior described below.
+Account responses use `Cache-Control: no-store`.
 
 | Owner | HTTP routes accepting bound device signatures | Response |
 |---|---|---|
-| Custody | GET `/v1/custody/me/{ledger,balance,intents,points-airdrops,pending-operations,issuer-rewards}` | Same response as the browser view. Ledger accepts `hanaId` and `direction=asc|desc`; the latest six use `direction=desc&limit=6`. Signed intents accept `limit&after` (default 50, maximum 100) and return `{items,nextAfter}`. |
+| Custody | GET `/v1/custody/me/ledger` | Returns `{items}`. Accepts `hanaId`, `direction` (`asc` or `desc`), `limit` and `after`. For the latest six use `direction=desc&limit=6`. Continue with the last row's `id` as `after` and the same filters and sort order. A page shorter than the requested limit ends the scan. |
+| Custody | GET `/v1/custody/me/intents` | Signed requests accept `limit&after` (default 50, maximum 100) and return `{items,nextAfter}`. Pass the last returned `nextAfter` as `after`. A null cursor ends the scan. |
+| Custody | GET `/v1/custody/me/{balance,points-airdrops,pending-operations,issuer-rewards}` | Same view and pagination as the respective browser route. |
 | Custody | GET `/v1/custody/boost/me`, GET `/v1/custody/releases/pending-registration/me` | Boost cards and pending registration notices. |
 | Custody | POST `/v1/custody/boost/promotions/:promotionId/claim` | Body `{}`; existing eligibility, verified-email and once-per-account rules. The result is the card grant. |
 | Custody via Host | GET `/v1/host/release-claims` and GET `/v1/host/release-claims/targets/:protocol/:chainId/:deploymentId/:release/hanas/:hanaId/requests/:requestId` | Release rights and eligibility, with the existing account and deployment boundaries. A signed discovery page can be empty and still carry a `nextCursor`; continue until the cursor is null. |
@@ -29,7 +33,8 @@ the same routes with `{hanaId, saved}` or `{authorPrincipalId, following}`.
 The boolean sets the desired relation, including removal when false. The
 success DTO carries the same fields and `durability: 'committed'`.
 GET `/v1/registry/hanas/:hanaId/author-state` returns the verified viewer's existing
-following state. The shared client types live at
+following state. For a known state, `following.following` is a boolean. An
+unavailable state carries a null value and a reason. The shared client types live at
 `@hanamesh/api-contracts/registry/personal`.
 
 Raw Usage event reads and withdrawal retain device-local scope. Wallet changes,
