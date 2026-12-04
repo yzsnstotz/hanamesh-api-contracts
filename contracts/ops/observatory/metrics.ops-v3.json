@@ -296,16 +296,16 @@
           "fields": [
             "funding='chain'",
             "amounts:confirmed platform-paid daily aggregate",
-            "window/series:UTC day buckets"
+            "window/series:UTC day buckets",
+            "gasCoverage:fixed activation instant and deployment receipt scope"
           ],
           "supply": {
             "module": "chain",
             "port": "readPlatformGasStats",
-            "status": "pending",
-            "missing": "Requires a complete canonical payer transaction index; a known-hash page is not a source."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Recorded by instrumented senders from the configured activation instant. Includes Foundry deployment receipts reported by the deployment tool."
         },
         {
           "id": "exp.gas.receipts",

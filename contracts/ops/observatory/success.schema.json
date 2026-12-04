@@ -386,6 +386,15 @@
         },
         "gasReceipts": {
           "$ref": "#/definitions/platformGasPage"
+        },
+        "gasCoverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["since", "deployment"],
+          "properties": {
+            "since": {"$ref": "#/definitions/window/properties/from"},
+            "deployment": {"const": "reported-foundry-receipts"}
+          }
         }
       }
     },

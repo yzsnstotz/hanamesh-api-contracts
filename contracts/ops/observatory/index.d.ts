@@ -91,6 +91,8 @@ export type ObservatoryPlatformGasReceipt={readonly id:string;readonly transacti
 export interface ObservatoryPlatformGasPage {readonly scope:'explicit-transaction-page';readonly source:ObservatorySource;readonly network:ObservatoryNetwork;readonly blockHash:string;readonly evidence:'FIXTURE'|'READ_ONLY_RPC';readonly entries:readonly ObservatoryPlatformGasReceipt[]}
 export interface ObservatorySpending {
   readonly gasReceipts?:ObservatoryPlatformGasPage;
+  /** Earliest covered instant, independent of the current 90-date display window. */
+  readonly gasCoverage?:{readonly since:string;readonly deployment:'reported-foundry-receipts'};
   readonly amounts: readonly ObservatoryAmount[];
   readonly funding: 'cash' | 'credit' | 'chain';
   readonly window?: ObservatoryWindow;
