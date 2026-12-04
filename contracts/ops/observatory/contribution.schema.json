@@ -305,11 +305,16 @@
       "allOf": [
         {
           "if": {
+            "type": "object",
+            "properties": {
+              "reservePage": {}
+            },
             "required": [
               "reservePage"
             ]
           },
           "then": {
+            "type": "object",
             "properties": {
               "accounting": {
                 "const": "asset"
