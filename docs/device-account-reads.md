@@ -1,9 +1,9 @@
 # Account views from a bound device
 
-Browser requests use the current session. Native clients sign the HTTP method,
+Browser requests use the current session and the existing Origin checks. Native clients sign the HTTP method,
 concrete pathname, timestamp, fresh nonce and SHA-256 of the outgoing body as
 specified by the existing Identity device-auth protocol. The pathname excludes
-the query string. Signed writes carry the exact JSON bytes sent on the wire.
+the query string. Signed writes carry the exact JSON bytes sent on the wire. A device client may omit Origin. If present it must be trusted.
 The owning module validates the credential and resolves the account; a client
 does not submit an account selector. A request without a valid bound device
 or session fails authentication. Account responses are private and not cached.
@@ -23,6 +23,15 @@ or session fails authentication. Account responses are private and not cached.
 | Claim | GET `/v1/claim/claims/:claimId`, GET `/v1/claim/hanas/:hanaId/first-claim` | The verified account's claim or first-claim fact. |
 | Indexer via Host | GET `/v1/host/me/{issued-tokens,issuer-rewards}?deploymentId&limit&cursor`, and Indexer GET `/v1/indexer/me/issued-tokens` | Existing paginated issuer DTOs and current attached-wallet scope. See [issuer-account](issuer-account.md). |
 
+Registry GET `/v1/registry/me/saved` and GET `/v1/registry/me/following` accept
+`limit` and `cursor`. They return the account's normal live keyset page. POST to
+the same routes with `{hanaId, saved}` or `{authorPrincipalId, following}`.
+The boolean sets the desired relation, including removal when false. The
+success DTO carries the same fields and `durability: 'committed'`.
+GET `/v1/registry/hanas/:hanaId/author-state` returns the verified viewer's existing
+following state. The shared client types live at
+`@hanamesh/api-contracts/registry/personal`.
+
 Raw Usage event reads and withdrawal retain device-local scope. Wallet changes,
 chain prepares and transactions, login-method changes, device binding and new
 plugin claims retain their existing credential requirements.
@@ -30,7 +39,6 @@ plugin claims retain their existing credential requirements.
 ## Market Host installation confirmation
 
 On a confirmation failure `error.code` remains diagnostic and `error.kind`
-carries the known DSH installation failure category if supplied by the installer.
+carries the DSH installation failure category if supplied by the installer.
 The value set is published at `@hanamesh/api-contracts/host/install-confirmation`.
-Missing or unrecognized categories use the generic UI message. The DSH native
-installation result reports the same category at `packageResult.kind`.
+Missing or unrecognized categories use the generic UI message. The native DSH installation result reports the same category at `packageResult.kind`. Both client paths look up the same published enum.

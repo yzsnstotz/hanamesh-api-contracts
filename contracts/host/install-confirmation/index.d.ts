@@ -8,7 +8,8 @@ export declare function isInstallFailureKind(value: unknown): value is InstallFa
 export interface InstallConfirmationError {
   readonly error: {
     readonly code: string;
-    readonly kind?: InstallFailureKind;
+    /** Forwarded wire value. Use isInstallFailureKind to recognize the published DSH enum. */
+    readonly kind?: string;
     readonly recovery?: 'not-needed' | 'restored' | 'failed';
   };
   readonly traceId: string;
