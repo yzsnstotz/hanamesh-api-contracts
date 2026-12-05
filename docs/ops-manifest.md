@@ -1,6 +1,6 @@
 # Host ops 页面声明契约（DS2 §8 / OB1 候选）
 
-本候选将 `@hanamesh/api-contracts/host/ops-manifest` 改为 schemaVersion **2**，由编排 11-19 追加授权。本 v2 观测声明沿正式 v0.26.0 基点保留，当前包候选版本为 **0.36.0**。Host、Web 与各模块待同批验收后采用。升级必须协调提供方与消费方，候选只接受 v2，不接受 paths-only v1 形状或推断回退。
+本候选将 `@hanamesh/api-contracts/host/ops-manifest` 改为 schemaVersion **2**，由编排 11-19 追加授权。本 v2 观测声明沿正式 v0.26.0 基点保留，当前包候选版本为 **0.37.0**。Host、Web 与各模块待同批验收后采用。升级必须协调提供方与消费方，候选只接受 v2，不接受 paths-only v1 形状或推断回退。
 
 ## GET /v1/host/ops-manifest
 
