@@ -22,6 +22,7 @@
     "github-namespaces-types.ts",
     "identity-email-types.ts",
     "issuer-account-types.ts",
-    "custody-train-types.ts"
+    "custody-train-types.ts",
+    "device-account-reads-types.ts"
   ]
 }

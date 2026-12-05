@@ -56,9 +56,27 @@ export interface ObservatoryProtocolFeePage {
   readonly scope: 'explicit-pool-page';
   readonly positions: readonly ObservatoryProtocolFeePosition[];
 }
+/** Platform reserve per issued token at a single confirmed checkpoint. Never a cross-token total. */
+export interface ObservatoryPlatformReservePage {
+  readonly deploymentId: string;
+  readonly network: ObservatoryNetwork;
+  readonly blockHash: string;
+  readonly asOf: string;
+  readonly items: readonly {
+    readonly hanaKey: string;
+    readonly token: string;
+    readonly decimals: number;
+    readonly symbol: string | null;
+    readonly initial: string;
+    readonly withdrawn: string;
+    readonly remaining: string;
+  }[];
+  readonly nextCursor: string | null;
+}
 export interface ObservatoryIncome {
   readonly accounting: 'revenue' | 'custodial' | 'asset';
   readonly protocolFees?: ObservatoryProtocolFeePage;
+  readonly reservePage?: ObservatoryPlatformReservePage;
   readonly amounts: readonly ObservatoryAmount[];
   readonly window?: ObservatoryWindow;
   readonly series?: readonly ObservatoryAmountBucket[];
@@ -73,6 +91,8 @@ export type ObservatoryPlatformGasReceipt={readonly id:string;readonly transacti
 export interface ObservatoryPlatformGasPage {readonly scope:'explicit-transaction-page';readonly source:ObservatorySource;readonly network:ObservatoryNetwork;readonly blockHash:string;readonly evidence:'FIXTURE'|'READ_ONLY_RPC';readonly entries:readonly ObservatoryPlatformGasReceipt[]}
 export interface ObservatorySpending {
   readonly gasReceipts?:ObservatoryPlatformGasPage;
+  /** Earliest covered instant, independent of the current 90-date display window. */
+  readonly gasCoverage?:{readonly since:string;readonly deployment:'reported-foundry-receipts'};
   readonly amounts: readonly ObservatoryAmount[];
   readonly funding: 'cash' | 'credit' | 'chain';
   readonly window?: ObservatoryWindow;
@@ -89,6 +109,8 @@ export interface ObservatoryPeople {
   readonly series: readonly ObservatoryCountBucket[];
   readonly window?: ObservatoryWindow;
   readonly previousCount?: number;
+  /** Distinct participant wallet coverage for counts of known canonical accounts. */
+  readonly walletCoverage?: {readonly observed: number; readonly resolved: number};
   readonly ratio?: ObservatoryRatio;
   /** Segments may overlap. Providers must independently deduplicate the total. */
   readonly breakdown?: readonly {readonly label: string; readonly count: number}[];

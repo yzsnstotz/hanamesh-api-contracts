@@ -1,3 +1,14 @@
+# 0.36.0 candidate
+
+- Publish bound-device account and Registry personal relationship contracts.
+- Share Market installation failure categories across Host and local DSH entry points.
+
+# 0.35.0 candidate
+
+- Observatory income can carry a paginated platform reserve snapshot, with per-token initial, issued and remaining amounts. Market fee metrics identify platform and Hana custody amounts separately.
+- Observatory market people metrics can report observed and resolved wallet coverage alongside canonical issuer and trader counts.
+- Observatory gas spending can carry the platform sender accounting activation time and deployment receipt coverage. The metric mapping names the confirmed Custody claims and Router settlement jobs.
+
 # 0.34.0 candidate
 
 - Catalog query `sort=relevance` without `q` is the unified market's recommended order: plugins with a rating card platform total first, then the initial score, then unscored (owner 12-02). With `q` it stays the search rank. Discovery starter picks (featured) use the same tiers.
