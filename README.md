@@ -73,7 +73,7 @@ OB1 追加的 ops 页面声明候选采用 manifest schemaVersion 2：模块必�
 
 
 Shared nine-language text: `@hanamesh/api-contracts/catalog/localized` exports `Locale`,
-nonempty sparse `LocalizedText`, `LOCALES`, `DOES_LIMITS` and JSON Schema2020-12.
+nonempty sparse `LocalizedText`, `LOCALES` and JSON Schema2020-12.
 API0.28.0 replaces discovery's three-key text with `localized-v2`; see
 [catalog-localized.md](docs/catalog-localized.md) for fallback and consumer follow-up.
 

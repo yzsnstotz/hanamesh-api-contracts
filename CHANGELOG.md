@@ -1,3 +1,7 @@
+# 0.37.0 candidate
+
+- Remove discovery `overview.does` and the overview-level `evidence` that cited it (OPD2, orchestration 12-05). The one-line capability on cards is the rating card `oneLiner` (`ratingSummary.oneLiner` and its translations); `overview` now carries `facts` only and rejects `does`/`evidence`. Also removed: localized `$defs.does`, `DOES_LIMITS` and `DOES_LIMITS_VERSION`. Breaking for 0.x consumers: providers must stop emitting both fields, and readers pinned to an earlier version reject the new overview shape only when it is non-null (it previously required `does`).
+
 # 0.36.0 candidate
 
 - Publish bound-device account and Registry personal relationship contracts.

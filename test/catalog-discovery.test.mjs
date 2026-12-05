@@ -21,11 +21,11 @@ test('unknown score is null, never zero; a scored result requires an actual tota
  assert.equal(validate('listFields',{...sparse,score:{...sparse.score,status:'scored'}}),false);
  assert.equal(validate('listFields',{...sparse,score:{...sparse.score,status:'scored',total:100,displayTotal:10}}),false);
 });
-test('overview enforces Unicode code point limits 28/70/35 without truncation',()=>{
- const overview={does:{byLocale:{zh:'文'.repeat(28),en:'a'.repeat(70),ja:'字'.repeat(35)}},facts:{},evidence:[{key:'does',sourceUrl:'https://github.com/example/plugin',observedAt:'2026-11-19T00:00:00Z',quote:'Synthetic capability'}]};
- assert.equal(validate('listFields',{...sparse,overview}),true);
- assert.equal(validate('listFields',{...sparse,overview:{...overview,evidence:[]}}),false);
- for(const [lang,n] of [['zh',29],['en',71],['ja',36]])assert.equal(validate('listFields',{...sparse,overview:{...overview,does:{byLocale:{...overview.does.byLocale,[lang]:'𠮷'.repeat(n)}}}}),false);
+test('overview carries facts only; the card line is the rating card oneLiner (OPD2)',()=>{
+ const evidence=[{key:'apiKey',sourceUrl:'https://github.com/example/plugin',observedAt:'2026-11-19T00:00:00Z',quote:'Synthetic fact'}];
+ assert.equal(validate('listFields',{...sparse,overview:{facts:{apiKey:{value:false,evidence}}}}),true);
+ assert.equal(validate('listFields',{...sparse,overview:{facts:{},does:{byLocale:{en:'Capability'}}}}),false);
+ assert.equal(validate('listFields',{...sparse,overview:{facts:{},evidence}}),false);
 });
 test('every trust badge and similar group carries a checkable source',()=>{
  assert.equal(validate('listFields',{...sparse,trustBadges:[{kind:'official'}]}),false);
