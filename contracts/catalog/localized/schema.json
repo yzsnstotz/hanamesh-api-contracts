@@ -60,58 +60,6 @@
         "byLocale"
       ],
       "additionalProperties": false
-    },
-    "does": {
-      "type": "object",
-      "properties": {
-        "byLocale": {
-          "type": "object",
-          "properties": {
-            "zh": {
-              "type": "string",
-              "maxLength": 28
-            },
-            "en": {
-              "type": "string",
-              "maxLength": 70
-            },
-            "ja": {
-              "type": "string",
-              "maxLength": 35
-            },
-            "pt-BR": {
-              "type": "string",
-              "maxLength": 80
-            },
-            "es": {
-              "type": "string",
-              "maxLength": 80
-            },
-            "ko": {
-              "type": "string",
-              "maxLength": 45
-            },
-            "vi": {
-              "type": "string",
-              "maxLength": 90
-            },
-            "id": {
-              "type": "string",
-              "maxLength": 80
-            },
-            "ru": {
-              "type": "string",
-              "maxLength": 80
-            }
-          },
-          "minProperties": 1,
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "byLocale"
-      ],
-      "additionalProperties": false
     }
   }
 }

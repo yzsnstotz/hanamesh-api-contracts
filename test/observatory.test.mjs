@@ -70,3 +70,18 @@ test('health unknown is not healthy and parameter DTO has no write command or se
  v.parameters[0].value.writeUrl = '/v1/admin/update'; check(v, false);
  delete v.parameters[0].value.writeUrl; v.parameters[0].value.value = {privateKey: 'no'}; check(v, false);
 });
+
+test('market asset page keeps reserves per issued token and wallet counts publish coverage', () => {
+ const v=body();
+ const page={deploymentId:'demo',network:{chainId:97,kind:'testnet',blockNumber:'1'},blockHash:'0x'+'a'.repeat(64),asOf:source.asOf,
+   items:[{hanaKey:'0x'+'b'.repeat(64),token:'0x'+'c'.repeat(40),decimals:18,symbol:'DEMO',initial:'11',withdrawn:'1',remaining:'10'}],nextCursor:'page'};
+ v.income=[metric({accounting:'asset',amounts:[],reservePage:page})];
+ v.people=[metric({unit:'people',count:1,series:[],walletCoverage:{observed:2,resolved:1}})];
+ check(v,true);
+ assert.equal(validateContribution({module:'registry',income:v.income,people:v.people,spending:[],health:[],parameters:[]}),true);
+ v.income[0].value.accounting='revenue';check(v,false);
+ v.income[0].value.accounting='asset';
+ v.income[0].value.amounts=money().amounts;check(v,false);
+ v.income[0].value.amounts=[];
+ page.items=Array(33).fill(page.items[0]);check(v,false);
+});

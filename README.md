@@ -56,12 +56,12 @@ Host ops manifest HTTP 契约与 JSON Schema：[`docs/ops-manifest.md`](docs/ops
 
 观测台只读 DTO 与 JSON Schema 候选：[`docs/observatory.md`](docs/observatory.md)，子路径
 `@hanamesh/api-contracts/ops/observatory`。每个指标附来源与 available/pending/manual；
-模块拥有统计与授权，Host 只组合。观测契约沿正式 v0.26.0 基点保留；当前包候选 **0.34.0** 在目录查询上加推荐排序说明与 `direction`、发现条目可带 `screenshots` 与 `hostRequirement`、观测台作业声明带模块九语 `displayName`；0.33.0 在目录卡片上加 Indexer 给出的 `hanameshOfficial`；0.32.0 把发现详情的评分卡换成 v2（新增实用价值维度、卡片来源语言和按语言的翻译，总分由平台计算），沿用目录查询、观测台伴随契约、localized-v2 与本人发行读口。
+模块拥有统计与授权，Host 只组合。观测契约沿正式 v0.26.0 基点保留；0.35.0 增加储备分页、钱包身份覆盖和平台 gas 记账覆盖；0.34.0 在目录查询上加推荐排序说明与 `direction`、发现条目可带 `screenshots` 与 `hostRequirement`、观测台作业声明带模块九语 `displayName`；0.33.0 在目录卡片上加 Indexer 给出的 `hanameshOfficial`；0.32.0 把发现详情的评分卡换成 v2（新增实用价值维度、卡片来源语言和按语言的翻译，总分由平台计算），沿用目录查询、观测台伴随契约、localized-v2 与本人发行读口。
 
 OB1 追加的 ops 页面声明候选采用 manifest schemaVersion 2：模块必填
 `group: {id,labelKey,order}`、组内 `order`、`permission: {policyId}`；Host 组合 `pages`，
 原精确 GET 允许集 `paths` 保留独立职责。见 [`docs/ops-manifest.md`](docs/ops-manifest.md)。
-当前包候选版本为 **0.34.0**。观测声明沿用 v0.26.0 的接口与映射，文本、actor 访问、路由绑定及覆盖与结算快照见 [观测台伴随契约](docs/ops-companions.md)。Host 与 Web 的同批采用由编排协调。
+当前包候选版本 **0.37.0** 将目录概述收束为事实，卡片的能力短句由评分卡 `ratingSummary.oneLiner` 提供。0.36.0 引入的绑定设备账号读口、市场关系和安装回执契约继续可用。观测声明沿用 v0.26.0 的接口与映射，文本、actor 访问、路由绑定及覆盖与结算快照见 [观测台伴随契约](docs/ops-companions.md)。Host 与 Web 的同批采用由编排协调。
 
 编排11-19更正的 feeTo 协议手续费采用结构化 Factory 设置和 LP 持仓页：
 `ObservatoryIncome.protocolFees` / `ObservatoryParameter.protocolFee`，已持有、未铸费LP、
@@ -73,7 +73,7 @@ OB1 追加的 ops 页面声明候选采用 manifest schemaVersion 2：模块必�
 
 
 Shared nine-language text: `@hanamesh/api-contracts/catalog/localized` exports `Locale`,
-nonempty sparse `LocalizedText`, `LOCALES`, `DOES_LIMITS` and JSON Schema2020-12.
+nonempty sparse `LocalizedText`, `LOCALES` and JSON Schema2020-12.
 API0.28.0 replaces discovery's three-key text with `localized-v2`; see
 [catalog-localized.md](docs/catalog-localized.md) for fallback and consumer follow-up.
 
@@ -88,3 +88,5 @@ and Host composes those public ports. API 0.30.0 adds an exact issuance total an
 
 - [Issuance quotes and point phases](docs/custody-issuance-quote.md)
 - [Pending registration and deadline notices](docs/custody-release-notice.md)
+
+Bound-device account views and Market installation failure categories: [device account reads](docs/device-account-reads.md).
