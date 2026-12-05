@@ -1,3 +1,8 @@
+# 0.36.0 candidate
+
+- Publish bound-device account and Registry personal relationship contracts.
+- Share Market installation failure categories across Host and local DSH entry points.
+
 # 0.35.0 candidate
 
 - Observatory income can carry a paginated platform reserve snapshot, with per-token initial, issued and remaining amounts. Market fee metrics identify platform and Hana custody amounts separately.
