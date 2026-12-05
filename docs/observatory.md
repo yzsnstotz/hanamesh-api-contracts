@@ -1,6 +1,6 @@
 # 观测台只读数据契约（OB1 候选）
 
-公开子路径：`@hanamesh/api-contracts/ops/observatory`。导出五类 DTO、模块贡献 DTO，及 draft-07 `OBSERVATORY_SCHEMA` / `OBSERVATORY_CONTRIBUTION_SCHEMA`。本包只声明结构，不拥有统计 SQL、任务清单、权限、缓存、作业或写操作。本观测契约沿正式 v0.26.0 基点保留；当前包候选为 **0.37.0**，沿用既有观测台接口，并单独导出 [覆盖与结算快照](ops-companions.md)。Host 与 Web 在组合验收后协调采用。
+公开子路径：`@hanamesh/api-contracts/ops/observatory`。导出五类 DTO、模块贡献 DTO，及 draft-07 `OBSERVATORY_SCHEMA` / `OBSERVATORY_CONTRIBUTION_SCHEMA`。本包只声明结构，不拥有统计 SQL、任务清单、权限、缓存、作业或写操作。本观测契约沿正式 v0.26.0 基点保留；当前包候选为 **0.37.1**，并单独导出 [覆盖与结算快照](ops-companions.md)。Host 与 Web 在组合验收后协调采用。
 
 依据：owner 2026-11-19 通过、按协议费更正后的 ops-v3；OB1 派单与 `questions/OB1-plan.md`。设计区块为收入、开支、人数、健康、关键参数。
 
@@ -66,6 +66,8 @@ Host composes the supplied list generically; module-specific metric/task/permiss
 `ObservatoryHealth.jobHistory` exposes actual registered jobs for one Host instance. Each job has its own source/availability, public declaration, real last-ever success/failure timestamps, latest completed result, explicit failure window, coverage start and at most100 recent finalized runs (default20). Result recordedAt is the Host observation/completion time; persistedAt is the database write time, and raw terminal report receipt times are retained separately. queued/started/progress are not successful runs; skipped is separate and never implies paused. A mixed skipped+ok invocation remains one finalized run. A reported failure plus a throw is one failure.
 
 `declaration.displayName` is the owning module's operator-facing name for the job in all nine site languages (`zh, en, ja, pt-BR, es, ko, vi, id, ru`), taken unchanged from the module's job declaration (Shared job-contracts `displayName`). Pages show it instead of `moduleId/jobName`; it is absent only on a job recorded before its module declared one.
+
+`declaration.resources` carries up to four values from the owning module's job declaration: `db`, `rpc`, `ai`, and `heavy`. The Host uses `heavy` for admission when the job runs and retains it in job history.
 
 No history means pending/unknown with null timestamps/count/window, not a green registration heartbeat. failureWindow is clipped to the real uninterrupted coverage start, including new worker registration or an acknowledged write gap, and never pretends to cover the prior90days. lastSuccessAt/lastFailureAt retain last-ever meaning independently of the window or recent list. source.module is host; moduleId/jobName identify business ownership. AI-restricted result facts keep the existing owner gate in addition to the Host administrator gate. Only public static code/reason fields are persisted; no exception, stack, actor, prompt, environment or connection data.
 

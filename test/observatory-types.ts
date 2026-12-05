@@ -1,4 +1,4 @@
-import type {ObservatoryMetric, ObservatoryResponse, ObservatoryContribution, ObservatoryPeople, ObservatoryIncome, ObservatorySpending, ObservatoryHealth, ObservatoryParameter} from '@hanamesh/api-contracts/ops/observatory';
+import type {ObservatoryMetric, ObservatoryResponse, ObservatoryContribution, ObservatoryPeople, ObservatoryIncome, ObservatorySpending, ObservatoryHealth, ObservatoryParameter, ObservatoryJobDeclaration} from '@hanamesh/api-contracts/ops/observatory';
 const source = {module: 'custody', port: 'readScopedPopularity', definition: 'Canonical people', asOf: null};
 const pending: ObservatoryMetric<ObservatoryPeople> = {id: 'users', source, availability: 'pending', reason: 'PORT_NOT_CONFIGURED'};
 // @ts-expect-error Pending metrics must not pretend a value exists.
@@ -11,7 +11,8 @@ declare const contribution: ObservatoryContribution;
 declare const income: ObservatoryIncome;
 declare const health: ObservatoryHealth;
 declare const parameter: ObservatoryParameter;
-void [pending, fabricated, unattributed, manual, response, contribution, income, health, parameter];
+const jobDeclaration: ObservatoryJobDeclaration = {tags: [], resources: ['db', 'rpc', 'ai', 'heavy']};
+void [pending, fabricated, unattributed, manual, response, contribution, income, health, parameter, jobDeclaration];
 import type {ObservatoryProtocolFeeSettings, ObservatoryProtocolFeePosition} from '@hanamesh/api-contracts/ops/observatory';
 declare const protocolFee: ObservatoryProtocolFeeSettings;
 declare const position: ObservatoryProtocolFeePosition;

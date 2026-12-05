@@ -1438,12 +1438,13 @@
         },
         "resources": {
           "type": "array",
-          "maxItems": 3,
+          "maxItems": 4,
           "items": {
             "enum": [
               "db",
               "rpc",
-              "ai"
+              "ai",
+              "heavy"
             ]
           }
         },
