@@ -1,4 +1,4 @@
-# localized-v2 / does-limits-v2 (API 0.28.0)
+# localized-v2 (API 0.28.0; capability limits removed in 0.37.0)
 
 Public entry: `@hanamesh/api-contracts/catalog/localized`; JSON entry:
 `@hanamesh/api-contracts/catalog/localized/schema.json`.
@@ -32,19 +32,8 @@ means translation completion. This is a display rule, not an old-payload compati
 `LOCALIZED_FALLBACK_LOCALE` exports the fixed English fallback; original text and its source
 language remain in the owning provider's source fields, outside the translation container.
 
-`does-limits-v2` is frozen by the I18NC assignment from I18N1-plan §5:
-
-| Locale | Maximum Unicode code points |
-|---|---:|
-| zh | 28 |
-| en | 70 |
-| ja | 35 |
-| pt-BR | 80 |
-| es | 80 |
-| ko | 45 |
-| vi | 90 |
-| id | 80 |
-| ru | 80 |
+`does-limits-v2` (`DOES_LIMITS`, `DOES_LIMITS_VERSION`, `$defs.does`) was removed in 0.37.0 together with
+discovery `overview.does`: the card line is the rating card `oneLiner` (OPD2).
 
 Only derived translated text is normalized to NFC by its producer before measuring and
 validating. Count Unicode code points, including spaces and punctuation, rather than UTF16
@@ -55,10 +44,10 @@ schema/data/types, not a second runtime validator, normalizer or translation ser
 
 Register `LOCALIZED_SCHEMA` and `DISCOVERY_SCHEMA` together with Ajv2020 (existing pinned
 Ajv8.20.0); resolve canonical `$ref`s from this registry without network fetching.
-`$defs.locale` validates a single content tag, `$defs.localizedText` generic text, and
-`$defs.does` the same shape with per-language limits. Discovery references these exact definitions.
+`$defs.locale` validates a single content tag and `$defs.localizedText` generic text.
+Discovery references these exact definitions.
 
-Replaced shapes: discovery capability句, detail reasons, audience/difficultyReason values,
+Replaced shapes: detail reasons, audience/difficultyReason values,
 and all page/directory facet names. `DiscoveryLocalizedText` is deleted; import the shared
 `LocalizedText` instead. The consuming provider's summary also adopts this type in its own
 follow-up, not as a new discovery field. No legacy union/adapter/dual write is shipped.
@@ -68,7 +57,7 @@ Consumers to coordinate before switching a composed system:
 | Owner | Required follow-up |
 |---|---|
 | Indexer | Shared locale at enrichment/translation public ports, summary/override/discovery projections, taxonomy names and inventory; update SQL locale checks and source/hash/manual-lock/stale handling. Inventory manual locks before replacement; never clear original data or budget history. |
-| AI | Shared target locale and output shapes, explicit schema/prompt/cache-generation version changes, evidence preservation, per-locale NFC does bounds; retain budget and unknown-usage semantics. |
+| AI | Shared target locale and output shapes, explicit schema/prompt/cache-generation version changes, evidence preservation; retain budget and unknown-usage semantics. |
 | Web | Replace three-key reads and inline locale branches, read byLocale, label target/en/original fallback accurately; all nine UI dictionaries and locale-prefixed public routes remain its task. |
 | Market | Consume public types and DSH locale service, map pt→pt-BR at boundary, sparse fallback/source labels and localized facets; three-version DSH interaction checks remain its task. |
 

@@ -46,16 +46,6 @@
     "overview": {
       "type": "object",
       "properties": {
-        "does": {
-          "anyOf": [
-            {
-              "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/does"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "facts": {
           "type": "object",
           "properties": {
@@ -101,42 +91,12 @@
           },
           "required": [],
           "additionalProperties": false
-        },
-        "evidence": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/evidence"
-          }
         }
       },
       "required": [
-        "does",
-        "facts",
-        "evidence"
+        "facts"
       ],
-      "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "does": {
-                "type": "object"
-              }
-            },
-            "required": [
-              "does"
-            ]
-          },
-          "then": {
-            "properties": {
-              "evidence": {
-                "type": "array",
-                "minItems": 1
-              }
-            }
-          }
-        }
-      ]
+      "additionalProperties": false
     },
     "score": {
       "type": "object",

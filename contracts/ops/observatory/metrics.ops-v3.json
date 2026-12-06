@@ -56,9 +56,8 @@
           ],
           "supply": {
             "module": "registry",
-            "port": null,
-            "status": "pending",
-            "missing": "Bounded confirmed curve-fee aggregate not supplied."
+            "port": "readRevenueStats",
+            "status": "published"
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -82,12 +81,11 @@
           ],
           "supply": {
             "module": "revenue-router",
-            "port": null,
-            "status": "pending",
-            "missing": "Use the owning bounded settlement aggregate when formally adopted; listEntries without LIMIT is not a source."
+            "port": "readSettlementRevenue",
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a selected ledger currency and the Router daily job's complete materialization."
         }
       ]
     },
@@ -108,9 +106,8 @@
           ],
           "supply": {
             "module": "registry",
-            "port": null,
-            "status": "pending",
-            "missing": "Bounded confirmed Hana treasury aggregate not supplied; cannot include in platform revenue."
+            "port": "readRevenueStats",
+            "status": "published"
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -153,15 +150,14 @@
           "section": "income",
           "valueType": "ObservatoryIncome",
           "fields": [
-            "accounting='asset'",
-            "amounts:ObservatoryAmount[]",
-            "window?:ObservatoryWindow"
+            "accounting=asset",
+            "amounts=[]",
+            "reservePage:ObservatoryPlatformReservePage (<=32 individual tokens, nextCursor)"
           ],
           "supply": {
             "module": "registry",
-            "port": null,
-            "status": "pending",
-            "missing": "No bounded platform-reserve asset aggregate; per-Hana allocation is not a platform total."
+            "port": "readPlatformReserves",
+            "status": "published"
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -300,16 +296,16 @@
           "fields": [
             "funding='chain'",
             "amounts:confirmed platform-paid daily aggregate",
-            "window/series:UTC day buckets"
+            "window/series:UTC day buckets",
+            "gasCoverage:fixed activation instant and deployment receipt scope"
           ],
           "supply": {
             "module": "chain",
-            "port": null,
-            "status": "pending",
-            "missing": "N7 whole-platform daily/history aggregate has not been supplied; no chain sweep or known-hash page may substitute."
+            "port": "readPlatformGasStats",
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Recorded by instrumented senders from the configured activation instant. Includes Foundry deployment receipts reported by the deployment tool."
         },
         {
           "id": "exp.gas.receipts",
@@ -679,13 +675,13 @@
           "valueType": "ObservatoryPeople",
           "fields": [
             "unit='people'",
-            "count/series:canonical issuers; window explicit"
+            "count/series:canonical issuers; window explicit",
+            "walletCoverage:observed/resolved distinct wallets"
           ],
           "supply": {
             "module": "registry",
-            "port": null,
-            "status": "pending",
-            "missing": "N4 bounded issuer facts/canonical mapping not supplied; wallet count is not people."
+            "port": "readMarketPeopleStats",
+            "status": "published"
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -696,13 +692,13 @@
           "valueType": "ObservatoryPeople",
           "fields": [
             "unit='people'",
-            "count/series:canonical traders; curve/pool subitems declared by module"
+            "count/series:canonical traders; curve/pool subitems declared by module",
+            "walletCoverage:observed/resolved distinct wallets"
           ],
           "supply": {
             "module": "registry",
-            "port": null,
-            "status": "pending",
-            "missing": "N4 bounded trade facts/wallet-to-canonical public mapping not supplied."
+            "port": "readMarketPeopleStats",
+            "status": "published"
           },
           "defaultAvailability": "pending",
           "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
@@ -725,11 +721,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Positive-balance cumulative aggregate is not implemented; published port explicitly returns pending."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a Custody canonical balance snapshot."
         },
         {
           "id": "svc.points.claimants",
@@ -742,11 +737,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Confirmed successful claim facts missing; voucher/prepare/claimed amount is not this count."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a covered confirmed Distributor log window and canonical entitlement ownership."
         },
         {
           "id": "svc.points.claims",
@@ -759,11 +753,10 @@
           "supply": {
             "module": "custody",
             "port": "readPointsStats",
-            "status": "pending",
-            "missing": "Confirmed claim-event source missing; do not infer event count from money."
+            "status": "published"
           },
           "defaultAvailability": "pending",
-          "availabilityRule": "Only available after the owning public reader is composed, authorized, and returns a valid snapshot; otherwise pending."
+          "availabilityRule": "Requires a covered confirmed Distributor log window."
         }
       ]
     },

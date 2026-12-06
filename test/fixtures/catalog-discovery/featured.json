@@ -45,13 +45,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -201,15 +194,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/1/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -407,13 +392,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -563,15 +541,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/2/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -756,13 +726,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -912,15 +875,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/3/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -1095,13 +1050,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -1251,15 +1199,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/4/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -1434,13 +1374,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -1590,15 +1523,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/5/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -1773,13 +1698,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -1929,15 +1847,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/6/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -2112,13 +2022,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -2268,15 +2171,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/7/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -2451,13 +2346,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -2607,15 +2495,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/8/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -2790,13 +2670,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -2946,15 +2819,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/9/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -3129,13 +2994,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -3285,15 +3143,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/10/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -3468,13 +3318,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -3624,15 +3467,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/11/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -3935,13 +3770,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -4091,15 +3919,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/101/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -4284,13 +4104,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -4440,15 +4253,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/102/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -4623,13 +4428,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -4779,15 +4577,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/103/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -4962,13 +4752,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -5118,15 +4901,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/104/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -5301,13 +5076,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -5457,15 +5225,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/105/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -5640,13 +5400,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -5796,15 +5549,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/106/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -5979,13 +5724,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -6135,15 +5873,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/107/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -6318,13 +6048,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -6474,15 +6197,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/108/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -6657,13 +6372,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -6813,15 +6521,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/109/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -6996,13 +6696,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -7152,15 +6845,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/110/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -7335,13 +7020,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -7491,15 +7169,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/111/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -7802,13 +7472,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -7958,15 +7621,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/201/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -8141,13 +7796,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -8297,15 +7945,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/202/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -8480,13 +8120,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -8636,15 +8269,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/203/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -8819,13 +8444,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -8975,15 +8593,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/204/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -9158,13 +8768,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -9314,15 +8917,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/205/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -9497,13 +9092,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -9653,15 +9241,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/206/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -9836,13 +9416,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -9992,15 +9565,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/207/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -10175,13 +9740,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -10331,15 +9889,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/208/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -10514,13 +10064,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -10670,15 +10213,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/209/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -10853,13 +10388,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -11009,15 +10537,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/210/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -11192,13 +10712,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -11348,15 +10861,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/211/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -11659,13 +11164,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -11815,15 +11313,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/301/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -11998,13 +11488,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -12154,15 +11637,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/302/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -12337,13 +11812,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -12493,15 +11961,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/303/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -12676,13 +12136,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -12832,15 +12285,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/304/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -13015,13 +12460,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -13171,15 +12609,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/305/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -13354,13 +12784,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -13510,15 +12933,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/306/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -13693,13 +13108,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -13849,15 +13257,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/307/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -14032,13 +13432,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -14188,15 +13581,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/308/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -14371,13 +13756,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -14527,15 +13905,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/309/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -14710,13 +14080,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -14866,15 +14229,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/310/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -15049,13 +14404,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -15205,15 +14553,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/311/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -15516,13 +14856,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -15672,15 +15005,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/401/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -15855,13 +15180,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -16011,15 +15329,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/402/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -16194,13 +15504,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -16350,15 +15653,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/403/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -16533,13 +15828,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -16689,15 +15977,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/404/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -16872,13 +16152,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -17028,15 +16301,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/405/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -17211,13 +16476,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -17367,15 +16625,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/406/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -17550,13 +16800,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -17706,15 +16949,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/407/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -17889,13 +17124,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -18045,15 +17273,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/408/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -18228,13 +17448,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -18384,15 +17597,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/409/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -18567,13 +17772,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -18723,15 +17921,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/410/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -18906,13 +18096,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -19062,15 +18245,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/411/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -19373,13 +18548,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -19529,15 +18697,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/501/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -19712,13 +18872,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -19868,15 +19021,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/502/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -20051,13 +19196,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -20207,15 +19345,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/503/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -20390,13 +19520,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -20546,15 +19669,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/504/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -20729,13 +19844,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -20885,15 +19993,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/505/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -21068,13 +20168,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -21224,15 +20317,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/506/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -21407,13 +20492,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -21563,15 +20641,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/507/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -21746,13 +20816,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -21902,15 +20965,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/508/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -22085,13 +21140,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -22241,15 +21289,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/509/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -22424,13 +21464,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -22580,15 +21613,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/510/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -22763,13 +21788,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -22919,15 +21937,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/511/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -23230,13 +22240,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -23386,15 +22389,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/601/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -23569,13 +22564,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -23725,15 +22713,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/602/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -23908,13 +22888,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -24064,15 +23037,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/603/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -24247,13 +23212,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -24403,15 +23361,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/604/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -24586,13 +23536,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -24742,15 +23685,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/605/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -24925,13 +23860,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -25081,15 +24009,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/606/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -25264,13 +24184,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -25420,15 +24333,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/607/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -25603,13 +24508,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -25759,15 +24657,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/608/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -25942,13 +24832,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -26098,15 +24981,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/609/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -26281,13 +25156,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -26437,15 +25305,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/610/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -26620,13 +25480,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -26776,15 +25629,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/611/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -27087,13 +25932,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -27243,15 +26081,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/701/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -27426,13 +26256,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -27582,15 +26405,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/702/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -27765,13 +26580,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -27921,15 +26729,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/703/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -28104,13 +26904,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -28260,15 +27053,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/704/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -28443,13 +27228,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -28599,15 +27377,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/705/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -28782,13 +27552,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -28938,15 +27701,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/706/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -29121,13 +27876,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -29277,15 +28025,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/707/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -29460,13 +28200,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -29616,15 +28349,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/708/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -29799,13 +28524,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -29955,15 +28673,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/709/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -30138,13 +28848,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -30294,15 +28997,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/710/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -30477,13 +29172,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -30633,15 +29321,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/711/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -30944,13 +29624,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -31100,15 +29773,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/801/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -31283,13 +29948,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -31439,15 +30097,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/802/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -31622,13 +30272,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -31778,15 +30421,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/803/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -31961,13 +30596,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -32117,15 +30745,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/804/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -32300,13 +30920,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -32456,15 +31069,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/805/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -32639,13 +31244,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -32795,15 +31393,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/806/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -32978,13 +31568,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -33134,15 +31717,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/807/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -33317,13 +31892,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -33473,15 +32041,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/808/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -33656,13 +32216,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -33812,15 +32365,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/809/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -33995,13 +32540,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -34151,15 +32689,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/810/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -34334,13 +32864,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -34490,15 +33013,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/811/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -34801,13 +33316,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -34957,15 +33465,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/901/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -35140,13 +33640,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -35296,15 +33789,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/902/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -35479,13 +33964,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -35635,15 +34113,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/903/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -35818,13 +34288,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -35974,15 +34437,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/904/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -36157,13 +34612,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -36313,15 +34761,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/905/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -36496,13 +34936,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -36652,15 +35085,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/906/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -36835,13 +35260,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -36991,15 +35409,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/907/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -37174,13 +35584,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -37330,15 +35733,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/908/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -37513,13 +35908,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -37669,15 +36057,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/909/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -37852,13 +36232,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -38008,15 +36381,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/910/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",
@@ -38191,13 +36556,6 @@
           ],
           "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
           "overview": {
-            "does": {
-              "byLocale": {
-                "zh": "把演示文档整理成笔记和待办",
-                "en": "Turn sample documents into notes and tasks.",
-                "ja": "サンプル文書をノートとタスクに整理する。"
-              }
-            },
             "facts": {
               "audience": {
                 "value": {
@@ -38347,15 +36705,7 @@
                 "value": null,
                 "evidence": []
               }
-            },
-            "evidence": [
-              {
-                "key": "does",
-                "sourceUrl": "https://example.invalid/sc1/synthetic/911/does",
-                "observedAt": "2026-11-19T00:00:00.000Z",
-                "quote": "Synthetic fixture capability sentence"
-              }
-            ]
+            }
           },
           "score": {
             "status": "scored",

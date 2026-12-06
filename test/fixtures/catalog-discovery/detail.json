@@ -41,13 +41,6 @@
   ],
   "taxonomyVersion": "hanamesh-discovery-taxonomy-v1",
   "overview": {
-    "does": {
-      "byLocale": {
-        "zh": "把演示文档整理成笔记和待办",
-        "en": "Turn sample documents into notes and tasks.",
-        "ja": "サンプル文書をノートとタスクに整理する。"
-      }
-    },
     "facts": {
       "audience": {
         "value": {
@@ -197,15 +190,7 @@
         "value": null,
         "evidence": []
       }
-    },
-    "evidence": [
-      {
-        "key": "does",
-        "sourceUrl": "https://example.invalid/sc1/synthetic/1/does",
-        "observedAt": "2026-11-19T00:00:00.000Z",
-        "quote": "Synthetic fixture capability sentence"
-      }
-    ]
+    }
   },
   "score": {
     "status": "scored",
