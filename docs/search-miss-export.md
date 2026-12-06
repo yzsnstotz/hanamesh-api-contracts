@@ -22,13 +22,9 @@ import {
 The same schemas are separately exported as
 `@hanamesh/api-contracts/host/search-miss-export/success.schema.json` and
 `@hanamesh/api-contracts/host/search-miss-export/error.schema.json`.
-This subpath exports schema data only. The package root and `/chain/quote-v2`
-retain their existing exports. Host owns the implementations and the public
-`hanamesh-server/search-miss-export` port, including `readSearchMissExport`,
-`renderSearchMissReport`, the DTO types, both response schemas, and the catalog
-and policy helpers `readSearchMissVocabulary`, `SearchMissCatalogSource` and
-`SEARCH_MISS_RELEASE_POLICY`. Consumers use that port or the HTTP route; they
-must not read Host's private tables.
+The Contracts export provides the wire schemas. Use the HTTP route below for the
+current Host service. In Host 0.7.42, Indexer owns the search-log data and export
+implementation and Host composes the authenticated route.
 
 ## Route inventory
 
