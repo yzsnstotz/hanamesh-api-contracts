@@ -1,3 +1,8 @@
+# 0.37.2 candidate
+
+- Export the CPU1 compute usage schema and canonical event signer used by DSH, Claude Code and Codex.
+- Export the Custody compute points contract and shared pricing fixture.
+
 # 0.37.1 candidate
 
 - Observatory job declarations accept `heavy` in `declaration.resources` and allow up to four resource entries. The response and contribution schemas and the `ObservatoryJobDeclaration` type reflect Shared job-contracts 0.4.1. Host must update its Contracts pin in the same rollout.
