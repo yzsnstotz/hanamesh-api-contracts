@@ -10,13 +10,14 @@ const valid=(type,value)=>{const v=ajv.compile({$ref:'discovery#/$defs/'+type});
 test('shared draft fixtures validate as actual list/search/detail/directory/config response shapes',()=>{
  for(const n of ['list.json','search.json'])valid('page',read(n));
  valid('detailItem',read('detail.json'));valid('domainDirectory',read('domain-directory.json'));
- for(const p of Object.values(read('featured.json').byDomain)){valid('page',p);assert.equal(p.items.length,11);assert.deepEqual(p.items.map(i=>i.featured.find(f=>i.domainIds.includes(f.domainId)).rank),[1,2,3,4,5,6,7,8,9,10,11]);}
+ // Per-domain starter ranks travel on each card (the separate featured read is retired, F1H L73): 1..11, consecutive.
+ for(const [n,domain] of [['list.json','office'],['search.json','code']]){const ranks=read(n).items.map(i=>i.featured.find(f=>f.domainId===domain)?.rank).filter(r=>r!==undefined);assert.deepEqual(ranks,[1,2,3,4,5,6,7,8,9,10,11]);}
  for(const c of Object.values(read('stage-config.json')))valid('stageConfig',c);
 });
 test('owner display example and all fixture display values are ready for rendering without conversion',()=>{
  const page=read('list.json'),s=page.items[0].score;assert.equal(s.total,86);assert.equal(s.scale,100);assert.equal(s.displayTotal,8.6);assert.equal(s.displayScale,10);assert.equal(s.displayDecimals,1);
  assert.deepEqual(s.dimensionWeights,{quality:30,popularity:35,maintenance:35});assert.deepEqual(Object.keys(s.dimensions).sort(),['maintenance','popularity','quality']);
- for(const p of [page,read('search.json'),...Object.values(read('featured.json').byDomain)])for(const i of p.items){
+ for(const p of [page,read('search.json')])for(const i of p.items){
   assert.equal('reasons' in i,false);if(i.score.displayTotal!==null)assert.equal(Number.isInteger(i.score.displayTotal*10),true);else assert.equal(i.score.total,null);
  }
 });

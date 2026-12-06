@@ -2,6 +2,7 @@
 
 - Export the CPU1 compute usage schema and canonical event signer used by DSH, Claude Code and Codex.
 - Export the Custody compute points contract and shared pricing fixture.
+- Verify the complete 1–11 starter-pick ranks on discovery list and search cards. Retire the separate featured response fixture with Host 0.7.42.
 
 # 0.37.1 candidate
 
