@@ -61,7 +61,7 @@ Host ops manifest HTTP 契约与 JSON Schema：[`docs/ops-manifest.md`](docs/ops
 OB1 追加的 ops 页面声明候选采用 manifest schemaVersion 2：模块必填
 `group: {id,labelKey,order}`、组内 `order`、`permission: {policyId}`；Host 组合 `pages`，
 原精确 GET 允许集 `paths` 保留独立职责。见 [`docs/ops-manifest.md`](docs/ops-manifest.md)。
-当前包候选版本 **0.37.1** 补齐观测台作业声明的 `heavy` 资源。0.37.0 将目录概述收束为事实，卡片的能力短句由评分卡 `ratingSummary.oneLiner` 提供。0.36.0 引入的绑定设备账号读口、市场关系和安装回执契约继续可用。观测声明的文本、actor 访问、路由绑定及覆盖与结算快照见 [观测台伴随契约](docs/ops-companions.md)。Host 与 Web 的同批采用由编排协调。
+当前包候选版本 **0.37.2** 增加算力用量和点数契约。0.37.1 补齐观测台作业声明的 `heavy` 资源。0.37.0 将目录概述收束为事实，卡片的能力短句由评分卡 `ratingSummary.oneLiner` 提供。0.36.0 引入的绑定设备账号读口、市场关系和安装回执契约继续可用。观测声明的文本、actor 访问、路由绑定及覆盖与结算快照见 [观测台伴随契约](docs/ops-companions.md)。Host 与 Web 的同批采用由编排协调。
 
 编排11-19更正的 feeTo 协议手续费采用结构化 Factory 设置和 LP 持仓页：
 `ObservatoryIncome.protocolFees` / `ObservatoryParameter.protocolFee`，已持有、未铸费LP、
