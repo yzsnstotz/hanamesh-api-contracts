@@ -1324,12 +1324,13 @@
     },
     "ratingDimension": {
       "type": "object",
+      "description": "Checklist dimension (v3, rubric v2.2): the clamped 0–10 sum of met criteria, averaged over the counted runs. A stored v2 card has 1–10.",
       "properties": {
         "score": {
           "anyOf": [
             {
               "type": "number",
-              "minimum": 1,
+              "minimum": 0,
               "maximum": 10
             },
             {
@@ -1456,8 +1457,8 @@
         "usefulness": {
           "type": "object",
           "properties": {
-            "levels": {
-              "type": "object"
+            "score": {
+              "type": "number"
             }
           }
         },
@@ -1484,6 +1485,14 @@
               "type": "number"
             }
           }
+        },
+        "safety": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
         }
       }
     },
@@ -1491,7 +1500,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": 2
+          "const": 3
         },
         "language": {
           "$ref": "https://hanamesh.com/contracts/catalog/localized-v2#/$defs/locale"
@@ -1572,15 +1581,20 @@
             "usefulness": {
               "type": "object",
               "properties": {
-                "levels": {
+                "score": {
                   "anyOf": [
                     {
-                      "$ref": "#/$defs/ratingUsefulnessLevels"
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
                     },
                     {
                       "type": "null"
                     }
                   ]
+                },
+                "noEffect": {
+                  "type": "boolean"
                 },
                 "reason": {
                   "type": "string",
@@ -1589,7 +1603,8 @@
                 }
               },
               "required": [
-                "levels",
+                "score",
+                "noEffect",
                 "reason"
               ],
               "additionalProperties": false
@@ -1643,6 +1658,15 @@
             "popularity"
           ],
           "additionalProperties": false
+        },
+        "domain": {
+          "$ref": "#/$defs/ratingDomain"
+        },
+        "displayScale": {
+          "description": "Frozen percentile table that maps the raw total to the displayed total (owner 12-08 SCR8 §五).",
+          "enum": [
+            "scr8-s50-v21-20261208"
+          ]
         },
         "popularity": {
           "type": "object",
@@ -1740,6 +1764,8 @@
         "shortReason",
         "unratedReason",
         "dimensions",
+        "domain",
+        "displayScale",
         "popularity",
         "recommendation",
         "cautions",
@@ -1962,8 +1988,8 @@
             "score": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "minimum": 1,
+                  "type": "number",
+                  "minimum": 0,
                   "maximum": 10
                 },
                 {
@@ -1981,6 +2007,9 @@
                 }
               ]
             },
+            "noEffect": {
+              "type": "boolean"
+            },
             "reason": {
               "type": "string",
               "minLength": 1,
@@ -1989,7 +2018,6 @@
           },
           "required": [
             "score",
-            "levels",
             "reason"
           ],
           "additionalProperties": false
@@ -2061,7 +2089,10 @@
       "type": "object",
       "properties": {
         "version": {
-          "$ref": "#/$defs/ratingCard/properties/version"
+          "enum": [
+            2,
+            3
+          ]
         },
         "language": {
           "$ref": "#/$defs/ratingCard/properties/language"
@@ -2089,6 +2120,12 @@
         },
         "dimensions": {
           "$ref": "#/$defs/ratingDimensions"
+        },
+        "domain": {
+          "$ref": "#/$defs/ratingDomain"
+        },
+        "displayScale": {
+          "$ref": "#/$defs/ratingCard/properties/displayScale"
         },
         "popularity": {
           "$ref": "#/$defs/ratingCard/properties/popularity"
@@ -2151,30 +2188,104 @@
         "translations"
       ],
       "additionalProperties": false,
-      "if": {
-        "properties": {
-          "unratedReason": {
-            "type": "null"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "total": {
-            "type": "number"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "unratedReason": {
+                "type": "null"
+              }
+            }
           },
-          "dimensions": {
-            "$ref": "#/$defs/ratingScoredDimensions"
+          "then": {
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "dimensions": {
+                "$ref": "#/$defs/ratingScoredDimensions"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "total": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "version": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "domain",
+              "displayScale"
+            ],
+            "properties": {
+              "domain": {
+                "$ref": "#/$defs/ratingDomain"
+              },
+              "displayScale": {
+                "$ref": "#/$defs/ratingCard/properties/displayScale"
+              },
+              "dimensions": {
+                "type": "object",
+                "properties": {
+                  "usefulness": {
+                    "type": "object",
+                    "required": [
+                      "noEffect"
+                    ],
+                    "properties": {
+                      "noEffect": {
+                        "type": "boolean"
+                      },
+                      "levels": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "domain": false,
+              "displayScale": false,
+              "dimensions": {
+                "type": "object",
+                "properties": {
+                  "usefulness": {
+                    "type": "object",
+                    "required": [
+                      "levels"
+                    ],
+                    "properties": {
+                      "levels": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/ratingUsefulnessLevels"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "noEffect": false
+                    }
+                  }
+                }
+              }
+            }
           }
         }
-      },
-      "else": {
-        "properties": {
-          "total": {
-            "type": "null"
-          }
-        }
-      }
+      ]
     },
     "ratingSummaryTexts": {
       "type": "object",
@@ -2393,6 +2504,106 @@
         "items"
       ],
       "additionalProperties": false
+    },
+    "ratingDomain": {
+      "type": "object",
+      "description": "Domain chosen in the rating call (owner 12-08, SCR8 §六): one primary, at most one other secondary, and the relevance of the primary. Only the setup domain has a subcategory.",
+      "properties": {
+        "primary": {
+          "enum": [
+            "office",
+            "code",
+            "design",
+            "data",
+            "marketing",
+            "research",
+            "finance",
+            "life",
+            "automation",
+            "setup"
+          ]
+        },
+        "secondary": {
+          "anyOf": [
+            {
+              "enum": [
+                "office",
+                "code",
+                "design",
+                "data",
+                "marketing",
+                "research",
+                "finance",
+                "life",
+                "automation",
+                "setup"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relevance": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "subcategory": {
+          "anyOf": [
+            {
+              "enum": [
+                "sessions",
+                "interface",
+                "models",
+                "memory-skills",
+                "security",
+                "plugins-environment"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "primary",
+        "secondary",
+        "relevance",
+        "subcategory"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "primary": {
+            "const": "setup"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subcategory": {
+            "enum": [
+              "sessions",
+              "interface",
+              "models",
+              "memory-skills",
+              "security",
+              "plugins-environment"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "subcategory": {
+            "type": "null"
+          }
+        }
+      }
     }
   }
 }

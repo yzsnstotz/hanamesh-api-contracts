@@ -47,7 +47,7 @@ There is no union, adapter, dual write or legacy payload reader. Taxonomy IDs an
 remain owned by Indexer. Summary and other provider-owned text fields adopt `LocalizedText`
 at their public ports in the corresponding consumer tasks, not through an invented discovery summary field.
 
-## Published rating card v2
+## Published rating card (v3 import; stored v2 readable)
 
 A detail response may include `rating` alongside the existing discovery fields. The
 rating includes the reviewed source repository, plugin directory and exact Git
@@ -66,7 +66,27 @@ same array order and length as the source. Scores, evidence sources and quotes s
 in the source card. A translation is produced through the catalog translation API
 path for an explicit request or a costed batch and is dropped when the card changes.
 
-Usefulness carries the three levels chosen by the rating model instead of a score:
+Since 0.37.3 the import (`ratingCard`, `ratingBatch`) is card version 3 only (owner
+12-08, SCR8). Usefulness, onboarding, documentation and safety are checklist scores
+from 0 to 10: the clamped sum of the met rubric v2.2 criteria, averaged over the counted
+runs. Maintenance stays the public-data formula. Usefulness adds `noEffect` (the
+demo/no-effect criterion held in every counted run). A rated v3 card has all five
+quality scores. The card carries `domain`: one `primary` domain, at most one other
+`secondary`, the `relevance` of the primary (`high`, `medium`, `low`) and a
+`subcategory` only when the primary is `setup` (`sessions`, `interface`, `models`,
+`memory-skills`, `security`, `plugins-environment`). `displayScale` names the frozen
+percentile table the platform uses for the displayed `total`
+(`scr8-s50-v21-20261208`: mid-rank percentile of the weighted raw total in the frozen
+SCR8 reference sample, bands 0–5% 1.5–3.4, 5–20% 3.5–4.9, 20–50% 5.0–6.4, 50–80%
+6.5–7.9, 80–95% 8.0–8.9, 95–100% 9.0–9.8; no effect caps at 3.0, a core dimension at
+most 2 caps at 6.4, 9.0+ needs every core dimension at least 6). Domain pages list a
+plugin under its primary and secondary domain; starter picks take a v3 card only in
+its primary domain with high relevance. The detail `rating` returns a v3 card as
+stored with that `total`.
+
+A stored version 2 card (no longer importable) stays readable on the detail with its
+v2 total and no domain fields; v2 and v3 fields never mix. In a v2 card, usefulness
+carries the three levels chosen by the rating model instead of a score:
 `problem` (3 core high frequency, 2 common, 1 specific audience, 0 nice to have),
 `completeness` (3 complete loop, 2 main loop with a clear gap, 1 one step, 0 demo or
 no effect), `uniqueness` (2 no alternative, 1 verifiable difference, 0 close to

@@ -1,3 +1,7 @@
+# 0.37.3 candidate
+
+- Rating card v3 (SCI1, owner 12-08, SCR8): `ratingCard` (the `ratingBatch` import) is version 3 only. Usefulness, onboarding, documentation and safety are checklist scores 0–10 (rubric v2.2, averaged over the counted runs); usefulness adds `noEffect`; the card carries `domain` (`primary`, at most one other `secondary`, `relevance` high/medium/low, a `subcategory` only for `setup`) and `displayScale` (`scr8-s50-v21-20261208`). The version 2 import and `usefulness.levels` on import are removed (no v2 writer). The detail `rating` reads a stored v2 or v3 card; v2 and v3 fields never mix. Breaking for 0.x writers: imports must send v3. Indexer 0.5.66 vendors the same bytes.
+
 # 0.37.2 candidate
 
 - Export the CPU1 compute usage schema and canonical event signer used by DSH, Claude Code and Codex.
