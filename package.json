@@ -1,6 +1,6 @@
 {
   "name": "@hanamesh/api-contracts",
-  "version": "0.37.1",
+  "version": "0.37.2",
   "description": "Current quote-v2 provider declarations, ABI artifacts and C09 search-miss response schemas.",
   "type": "module",
   "license": "MIT",
@@ -117,7 +117,17 @@
     "./registry/personal": {
       "types": "./contracts/registry/personal/index.d.ts",
       "default": "./contracts/registry/personal/index.js"
-    }
+    },
+    "./usage/compute": {
+      "types": "./contracts/usage/compute/index.d.ts",
+      "default": "./contracts/usage/compute/index.js"
+    },
+    "./custody/points-compute": {
+      "types": "./contracts/custody/points-compute/index.d.ts",
+      "default": "./contracts/custody/points-compute/index.js"
+    },
+    "./custody/points-compute/price-book.fixture.json": "./contracts/custody/points-compute/price-book.fixture.json",
+    "./usage/compute/event.schema.json": "./contracts/usage/compute/event.schema.json"
   },
   "files": [
     "index.js",
@@ -152,7 +162,11 @@
     "contracts/identity/account-view",
     "contracts/host/install-confirmation",
     "docs/device-account-reads.md",
-    "contracts/registry/personal"
+    "contracts/registry/personal",
+    "contracts/usage/compute",
+    "contracts/custody/points-compute",
+    "docs/C-USAGE-compute.md",
+    "docs/C-POINTS-compute.md"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs && tsc -p test/tsconfig.json",
