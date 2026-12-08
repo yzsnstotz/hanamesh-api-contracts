@@ -24,7 +24,7 @@ export interface CatalogHostDeclaration {readonly kind:'engine'|'peer'|'dependen
 export interface CatalogHostRequirement {readonly basis:'manifest'|'undeclared';readonly requirement:string|null;readonly declarations:readonly CatalogHostDeclaration[]}
 export interface DiscoveryReason {readonly text:LocalizedText;readonly evidence:readonly DiscoveryEvidence[]}
 /** Recommendation reasons never appear in list/search DTOs. */
-export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingV2}
+export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingDetail}
 export interface DiscoveryFacet {readonly id:string;readonly name:LocalizedText;readonly count:number;readonly capped:boolean}
 export interface DiscoveryPage<T extends {readonly hanaId:string}={readonly hanaId:string}> {readonly projection:DiscoveryProjection;readonly capped:boolean;readonly items:readonly (T & DiscoveryListFields)[];readonly next:string|null;readonly total:number;readonly domains:readonly DiscoveryFacet[];readonly subdivisions:readonly DiscoveryFacet[];readonly phase:'early'|'growth';readonly window?:{readonly capped:boolean;readonly countsCapped:boolean;readonly indexReady:boolean}}
 
@@ -57,7 +57,7 @@ export interface CatalogRatingEvidence {
   readonly point:string;
   readonly sources:readonly {readonly path:string;readonly lines:string;readonly quote:string;readonly url:string}[];
 }
-/** Trusted import and stored card. It is written in `language`; the platform computes the total. */
+/** Stored card from the v2 import (0058). No longer importable; it keeps its v2 total and has no domain fields. */
 export interface CatalogRatingCardV2 {
   readonly version:2;
   readonly language:Locale;
@@ -78,9 +78,36 @@ export interface CatalogRatingCardV2 {
   readonly evidence:readonly CatalogRatingEvidence[];
   readonly basisNote:string|null;
 }
+/** The ten discovery domains (DISCOVERY_DOMAINS ids). */
+export type CatalogRatingDomainId='office'|'code'|'design'|'data'|'marketing'|'research'|'finance'|'life'|'automation'|'setup';
+/** Subcategories of the `setup` domain only (owner 12-08, SCR8 domains-v2.1). */
+export type CatalogRatingSetupSubcategory='sessions'|'interface'|'models'|'memory-skills'|'security'|'plugins-environment';
+/** Domain chosen in the rating call (SCR8 §六): one primary, at most one secondary, relevance of the primary. */
+export interface CatalogRatingDomain {
+  readonly primary:CatalogRatingDomainId;
+  readonly secondary:CatalogRatingDomainId|null;
+  readonly relevance:'high'|'medium'|'low';
+  /** Required when the primary is `setup`, otherwise null. */
+  readonly subcategory:CatalogRatingSetupSubcategory|null;
+}
+/** Checklist dimension (rubric v2.2): the score is the clamped 0–10 sum of met criteria, averaged over the counted runs. */
+export interface CatalogRatingChecklistDimension {readonly score:number|null;readonly reason:string}
+export type CatalogRatingCardV3Dimensions = Readonly<Record<'onboarding'|'documentation'|'maintenance'|'safety'|'popularity',CatalogRatingChecklistDimension>> & {
+  /** `noEffect`: the demo/no-effect criterion (UP1) held in every counted run; caps the displayed total at 3.0. */
+  readonly usefulness:{readonly score:number|null;readonly noEffect:boolean;readonly reason:string};
+};
+/** Trusted import and stored card (v3, owner 12-08 SCR8). It is written in `language`; the platform computes the total. */
+export interface CatalogRatingCardV3 extends Omit<CatalogRatingCardV2,'version'|'dimensions'> {
+  readonly version:3;
+  readonly dimensions:CatalogRatingCardV3Dimensions;
+  readonly domain:CatalogRatingDomain;
+  /** Frozen percentile table that maps the raw total to the displayed total (CATALOG_RATING_DISPLAY_SCALES). */
+  readonly displayScale:string;
+}
+export type CatalogRatingCard=CatalogRatingCardV2|CatalogRatingCardV3;
 /** The reader-facing text of one card. Arrays keep the source order and length; quotes stay in the source. */
 export interface CatalogRatingTextsV2 {
-  readonly overview:CatalogRatingCardV2['overview'];
+  readonly overview:CatalogRatingCard['overview'];
   readonly oneLiner:string;
   /** A faithful translation may exceed 40 characters (up to 300); cards clamp it to two lines. */
   readonly shortReason:string;
@@ -92,13 +119,13 @@ export interface CatalogRatingTextsV2 {
   readonly evidence:readonly {readonly point:string}[];
   readonly basisNote:string|null;
 }
-/** Detail projection. `total` is computed by the platform from the dimension scores; `translations` holds API translations of the current card. */
-export interface CatalogRatingV2 extends Omit<CatalogRatingCardV2,'dimensions'> {
-  /** The usefulness score is computed by the platform from its levels. */
-  readonly dimensions:CatalogRatingDimensions;
+/** Detail projection. `total` is computed by the platform; `translations` holds API translations of the current card.
+ * A v2 card gets its usefulness score from its levels; a v3 card is returned as stored. */
+export type CatalogRatingV2=Omit<CatalogRatingCardV2,'dimensions'> & {readonly dimensions:CatalogRatingDimensions};
+export type CatalogRatingDetail=(CatalogRatingV2|CatalogRatingCardV3) & {
   readonly total:number|null;
   readonly translations:Readonly<Partial<Record<Locale,CatalogRatingTextsV2>>>;
-}
+};
 export interface CatalogRatingSummaryTexts {readonly oneLiner:string;readonly shortReason:string;readonly recommendation:string;readonly unratedReason:string|null}
 /** List projection of a published card: platform total, short texts and their current translations. */
 export interface CatalogRatingSummaryV2 extends CatalogRatingSummaryTexts {
@@ -108,7 +135,7 @@ export interface CatalogRatingSummaryV2 extends CatalogRatingSummaryTexts {
 }
 export interface CatalogRatingBatch {
   readonly key:string;
-  readonly items:readonly {readonly hanaId:string;readonly rating:CatalogRatingCardV2}[];
+  readonly items:readonly {readonly hanaId:string;readonly rating:CatalogRatingCardV3}[];
 }
 export interface CatalogRatingBatchReceipt {
   readonly key:string;
