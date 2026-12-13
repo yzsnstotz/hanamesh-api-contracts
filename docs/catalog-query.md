@@ -136,3 +136,7 @@ Every Host catalog page includes `directoryReady`, `rankingReady`, and `rankingV
 | `checkedAt` | The Indexer `observedAt` for the signal group, as a UTC timestamp. |
 
 An unavailable field carries `null` and a matching `unknownReasons` entry. Web and Market show `—` for an unavailable value. A zero is a measured count. `not_observed` indicates a missing observation, `not_applicable` a signal that does not apply to the Hana, `source_unavailable` an unavailable provider, and `history_unavailable` an incomplete historical window. A known value has no unknown reason. Exact-ID alias and installation behavior, discovery rating, and list rank fields keep their existing contracts.
+
+## Antigravity install methods (0.38.0)
+
+`installMethods[]` with `channel:'antigravity'` use `kind:'agent'`. `command` is one of the two native Antigravity forms ([Antigravity plugins](https://antigravity.google/docs/plugins)): `agy plugin install <name>@<marketplace>` for an official marketplace entry (some entries have no repository URL), or `agy plugin install https://github.com/<owner>/<repo>[/tree/<ref>/<path>]` for a repository or subdirectory plugin. The schema constrains `channel` and `kind`; the Indexer owns the exact command text.
