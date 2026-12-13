@@ -30,6 +30,9 @@ test('compute wire schema couples v2 attribution and self-reported evidence', ()
   assert.equal(validate(agent), true, JSON.stringify(validate.errors));
   const antigravity = {...agent, channel: 'antigravity', feature: 'mcp:hanamesh_status'};
   assert.equal(validate(antigravity), true, JSON.stringify(validate.errors));
+  const prompted = {...event, compute: {...event.compute, promptTokens: reported(200001)}};
+  assert.equal(validate(prompted), true, JSON.stringify(validate.errors));
+  assert.equal(validate({...event, compute: {...event.compute, promptTokens: unavailable}}), true);
   for (const invalid of [
     {...event, receipt: {}},
     {...event, channel: 'claude'},
@@ -40,6 +43,8 @@ test('compute wire schema couples v2 attribution and self-reported evidence', ()
     {...agent, remotePluginId: 'fixture'},
     {...event, evidence: {...event.evidence, level: 'vcn-verified'}},
     {...event, compute: {...event.compute, cacheWrite5mTokens: reported(2)}},
+    {...event, compute: {...event.compute, promptTokens: reported(-1)}},
+    {...event, compute: {...event.compute, promptTokens: 7}},
     {...event, compute: {...event.compute, inputTokens: reported(COMPUTE_MAX_TOKENS_PER_EVENT + 1)}},
     {...event, compute: {...event.compute, inputTokens: {state: 'unavailable', value: 0}}},
   ]) assert.equal(validate(invalid), false, JSON.stringify(invalid));
@@ -53,6 +58,10 @@ test('compute signatures normalize nested key order and exclude the signature it
     ['deviceId','hanaRef','action','occurredAt','eventId','nonce','channel','compute','evidence']);
   assert.notEqual(canonicalComputeUsageEvent(event), canonicalComputeUsageEvent({...event,
     compute: {...event.compute, useEventId: event.eventId}}));
+  assert.equal(canonicalComputeUsageEvent(event).includes('promptTokens'), false, 'absent promptTokens keeps the 0.37 signed bytes');
+  const prompted = {...event, compute: {...event.compute, promptTokens: reported(200001)}};
+  assert.deepEqual(Object.keys(JSON.parse(canonicalComputeUsageEvent(prompted)).compute).slice(-2), ['reasoningTokens', 'promptTokens']);
+  assert.notEqual(canonicalComputeUsageEvent(event), canonicalComputeUsageEvent(prompted));
   assert.equal(COMPUTE_POINTS_KIND, 'points-compute');
   assert.equal(COMPUTE_USAGE_ADMISSION_CODES.length, 3);
 });

@@ -30,7 +30,7 @@ export type ComputePriceQuote =
   | {readonly status: 'priced'; readonly priceVersion: string; readonly usdMicros: number}
   | {readonly status: 'unpriced'; readonly priceVersion: string | null; readonly usdMicros: 0};
 export type ComputeQuoteInput = Pick<UsageCompute, 'provider' | 'model' | 'inputTokens' | 'cacheWriteTokens' |
-  'cacheWrite5mTokens' | 'cacheWrite1hTokens' | 'cacheReadTokens' | 'outputTokens'>;
+  'cacheWrite5mTokens' | 'cacheWrite1hTokens' | 'cacheReadTokens' | 'outputTokens' | 'promptTokens'>;
 export interface ComputePricing<WriteContext> {
   /** USD microdollars, rounded half-up once for the full event. */
   quote(measurements: ComputeQuoteInput, options: {

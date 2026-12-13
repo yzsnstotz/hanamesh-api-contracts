@@ -25,6 +25,7 @@ export function canonicalComputeUsageEvent(event) {
       cacheReadTokens: measurement(compute.cacheReadTokens),
       outputTokens: measurement(compute.outputTokens),
       reasoningTokens: measurement(compute.reasoningTokens),
+      promptTokens: compute.promptTokens && measurement(compute.promptTokens),
     },
     evidence: {level: evidence.level, scheme: evidence.scheme, ref: evidence.ref, receipt: null},
   });

@@ -72,6 +72,9 @@
             },
             "reasoningTokens": {
               "$ref": "#/$defs/measurement"
+            },
+            "promptTokens": {
+              "$ref": "#/$defs/measurement"
             }
           },
           "required": [
@@ -206,6 +209,9 @@
               "$ref": "#/$defs/measurement"
             },
             "reasoningTokens": {
+              "$ref": "#/$defs/measurement"
+            },
+            "promptTokens": {
               "$ref": "#/$defs/measurement"
             }
           },

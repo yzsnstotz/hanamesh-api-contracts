@@ -13,3 +13,5 @@
 Registry 用 USD／百万 token 的十进制字符串存单价。整数和小数各最多 18 位。以精确整数累计整条算力事件，再对美元微分做一次 half-up。`usdMicros` 为 JSON 安全非负整数，百万分之一美元。Custody 按 10000 usdMicros = 1 当量、1 美元 = 10 分换算；对 unpriced 保留待定价重审。原价留在 Provider Registry，费用重审经其报价接口进行。
 
 交叉验收用 `@hanamesh/api-contracts/custody/points-compute/price-book.fixture.json`，覆盖批准版、精确小数、明确免费、TTL 费率、priced 和 unpriced。
+
+**0.38.0**：`ComputeQuoteInput` 增加可选 `promptTokens`。Custody 把事件的 `compute.promptTokens` 原样透传给 `quote`（不均分、不求和）；省略或 `unavailable` 时 Provider Registry 按基础价。分档规则归 Provider Registry（取已越过的最高门槛，整条计量按该档计）。
