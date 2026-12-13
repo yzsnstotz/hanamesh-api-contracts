@@ -18,8 +18,9 @@ export interface UsageCompute {
   /** Includes reasoning, which is a breakdown and must never be billed again. */
   readonly outputTokens: ComputeMeasurement;
   readonly reasoningTokens: ComputeMeasurement;
-  /** Prompt length of one request (its uncached input + cache read + cache write), the largest among the requests
-   * counted in this event. It only selects a long-context price tier; it is a property of a request, so it is not
+  /** Prompt length of one request (its uncached input + cache read + cache write), the smallest among the requests
+   * counted in this event (orchestration 12-13: never over-count; the high tier applies only when every request
+   * crossed it). It only selects a long-context price tier; it is a property of a request, so it is not
    * divided when one turn is split across plugins and is never summed. Omitted when the producer cannot measure it
    * per request; omitted or unavailable is priced at the base rate. */
   readonly promptTokens?: ComputeMeasurement;
