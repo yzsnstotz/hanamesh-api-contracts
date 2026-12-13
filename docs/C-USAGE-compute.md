@@ -10,7 +10,7 @@ Claude Code、Codex 和 Antigravity（渠道 id `antigravity`，Google Antigravi
 
 签名为 UTF-8 JSON。依次为 `deviceId,hanaRef,action,occurredAt,eventId,nonce,channel,feature?,success?,remotePluginId?,remotePluginName?,compute,evidence`。嵌套字段顺序以导出的 `canonicalComputeUsageEvent` 为准。顶层与嵌套 JSON 原有键顺序不影响签名。服务端原始行与同事务接受钩子携带 compute、evidence。只含短模型标识、用量数字、同意代次及使用事件引用，不含会话内容。
 
-`compute.useEventId` 在签名内。Custody 另核原事件已经受理为 use，且设备、插件与渠道都相同。Usage 的 `contract/fixtures.json` → `consumer.computeSigning` 为三渠道各提供同回合 use 和 compute 的签名原文及事件。
+`compute.useEventId` 在签名内。Custody 另核原事件已经受理为 use，且设备、插件与渠道都相同。Usage 的 `contract/fixtures.json` → `consumer.computeSigning` 为四渠道各提供同回合 use 和 compute 的签名原文及事件。
 
 **提示长度 `compute.promptTokens`（0.38.0，编排 12-13，配合 Provider Registry 长上下文分档价）**：可选三态计量，四渠道共用。值为本事件所计请求中**单次请求提示长度的最小值**（编排 12-13 裁定：积分首要不多算，只有全部请求都过线才按高档，否则按基础价，最多少算）。单次请求提示长度**按各家原生口径**（Anthropic「A request’s prompt length counts all of its input tokens, including cache reads and cache writes」、Gemini「prompts > 200k tokens」、LiteLLM `prompt_tokens`）：
 
