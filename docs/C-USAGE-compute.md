@@ -12,4 +12,13 @@ Claude Code、Codex 和 Antigravity（渠道 id `antigravity`，Google Antigravi
 
 `compute.useEventId` 在签名内。Custody 另核原事件已经受理为 use，且设备、插件与渠道都相同。Usage 的 `contract/fixtures.json` → `consumer.computeSigning` 为三渠道各提供同回合 use 和 compute 的签名原文及事件。
 
-**提示长度 `compute.promptTokens`（0.38.0，编排 12-13，配合 Provider Registry 长上下文分档价）**：可选三态计量，四渠道共用。值为本事件所计请求中**单次请求提示长度的最小值**（编排 12-13 裁定：积分首要不多算，只有全部请求都过线才按高档，否则按基础价，最多少算）（该请求的未缓存输入 + 缓存读 + 缓存写，同 Anthropic「A request’s prompt length counts all of its input tokens, including cache reads and cache writes」、Gemini「prompts > 200k tokens」与 LiteLLM `prompt_tokens` 口径）。它只用于选价格档，整条事件的 token 按该档计；它是请求的属性，客户端把一回合按插件均分时**不均分**、也不求和。客户端拿不到逐请求数时省略；省略或 `unavailable` 按基础价（与 0.37 行为相同）。签名顺序：位于 `compute.reasoningTokens` 之后；省略时签名字节与 0.37 相同。
+**提示长度 `compute.promptTokens`（0.38.0，编排 12-13，配合 Provider Registry 长上下文分档价）**：可选三态计量，四渠道共用。值为本事件所计请求中**单次请求提示长度的最小值**（编排 12-13 裁定：积分首要不多算，只有全部请求都过线才按高档，否则按基础价，最多少算）。单次请求提示长度**按各家原生口径**（Anthropic「A request’s prompt length counts all of its input tokens, including cache reads and cache writes」、Gemini「prompts > 200k tokens」、LiteLLM `prompt_tokens`）：
+
+| 渠道 | 单次请求提示长度 |
+|---|---|
+| Claude Code（`claude`） | `input_tokens + cache_read_input_tokens + cache_creation_input_tokens` |
+| Codex（`codex`） | `input_tokens`（OpenAI 的 input 已含 cached，无缓存写） |
+| Antigravity（`antigravity`） | 未缓存输入 + 缓存输入 |
+| DSH（`dsh`） | 已归一的 `input + cacheRead + cacheWrite` |
+
+它只用于选价格档，整条事件的 token 按该档计；它是请求的属性，客户端把一回合按插件均分时**不均分**、也不求和。客户端拿不到逐请求数时省略；省略或 `unavailable` 按基础价（与 0.37 行为相同）。签名顺序：位于 `compute.reasoningTokens` 之后；省略时签名字节与 0.37 相同。
