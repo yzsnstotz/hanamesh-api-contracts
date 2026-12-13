@@ -862,6 +862,24 @@
                   "repository"
                 ],
                 "additionalProperties": false
+              },
+              "marketplaceSource": {
+                "type": "object",
+                "properties": {
+                  "repo": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_.-]+/[a-z0-9_.-]+$"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                },
+                "required": [
+                  "repo",
+                  "ref"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
