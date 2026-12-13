@@ -1,8 +1,8 @@
 # C-USAGE · v2 算力事件
 
-客户端沿现有设备鉴权，将 `action: 'compute'` 发往 `POST /v2/usage/events`。DSH、Claude Code、Codex 均可提交。每条只对应一个插件的已签名 use 事件，`compute.useEventId` 为该事件的 UUID。客户端均分多插件回合的用量，纯聊天无事件。证据为 `{level:'self-reported',scheme:null,ref:null,receipt:null}`。未来的受信证据等级已占名，由服务端验证端口管理。
+客户端沿现有设备鉴权，将 `action: 'compute'` 发往 `POST /v2/usage/events`。DSH、Claude Code、Codex、Antigravity 均可提交。每条只对应一个插件的已签名 use 事件，`compute.useEventId` 为该事件的 UUID。客户端均分多插件回合的用量，纯聊天无事件。证据为 `{level:'self-reported',scheme:null,ref:null,receipt:null}`。未来的受信证据等级已占名，由服务端验证端口管理。
 
-Claude Code 和 Codex 继续携带 v2 的 feature、success 与成对可选的远程插件标识，nonce 须带 active 网站同意代次 `g<consentId>.<后缀>`。
+Claude Code、Codex 和 Antigravity（渠道 id `antigravity`，Google Antigravity 桌面 App、IDE 与 `agy` 命令行共用）携带 v2 的 feature、success 与成对可选的远程插件标识，nonce 须带 active 网站同意代次 `g<consentId>.<后缀>`。
 
 **编排裁定 12-03，待 owner 追认**。DSH compute 由桌面现有同意弹窗授权，沿用 v1 的普通设备 nonce，格式为首字符字母数字、其后字母数字及 `_.:-`，总长 1–128。客户端只在已有 DSH 同意允许上报时发送。服务端 v2 对 `channel:'dsh'` 按既有 DSH 设备鉴权，无网站同意代次；DSH compute 省略 feature、success 和远程标识，配对可指向既有 v1 DSH use。撤回沿用 `DELETE /v1/usage/me/devices/:deviceId/events`。v1 事件及 v2 install/use 保持原签名字节。receipt 继续仅供 v1 use。
 

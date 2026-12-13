@@ -1,3 +1,7 @@
+# Unreleased (version assigned by orchestration; proposed 0.38.0)
+
+- Fourth channel `antigravity` (Google Antigravity: desktop App, IDE and the `agy` CLI share one plugin directory). Owner 12-13: channel id `antigravity`. Catalog query `channel`, card `channels` and `installMethods[].channel`, and discovery query `channel` accept `antigravity`. Compute usage events accept `channel:'antigravity'` with the same agent fields as Claude Code and Codex (feature, success, optional paired remote plugin identity, website consent generation nonce). Antigravity install methods use the existing `kind:'agent'` with the native `agy plugin install <GitHub URL>` command; no new kind. Breaking for 0.x readers: a reader pinned to an earlier version rejects the new channel value.
+
 # 0.37.3 candidate
 
 - Rating card v3 (SCI1, owner 12-08, SCR8): `ratingCard` (the `ratingBatch` import) is version 3 only. Usefulness, onboarding, documentation and safety are checklist scores 0–10 (rubric v2.2, averaged over the counted runs); usefulness adds `noEffect`; the card carries `domain` (`primary`, at most one other `secondary`, `relevance` high/medium/low, a `subcategory` only for `setup`) and `displayScale` (`scr8-s50-v21-20261208`). The version 2 import and `usefulness.levels` on import are removed (no v2 writer). The detail `rating` reads a stored v2 or v3 card; v2 and v3 fields never mix. Breaking for 0.x writers: imports must send v3. Indexer 0.5.66 vendors the same bytes.

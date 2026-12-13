@@ -202,7 +202,8 @@
             "hanamesh",
             "claude",
             "codex",
-            "dsh"
+            "dsh",
+            "antigravity"
           ]
         },
         "installable": {
@@ -718,7 +719,8 @@
               "hanamesh",
               "claude",
               "codex",
-              "dsh"
+              "dsh",
+              "antigravity"
             ]
           }
         },
@@ -732,7 +734,8 @@
                   "hanamesh",
                   "claude",
                   "codex",
-                  "dsh"
+                  "dsh",
+                  "antigravity"
                 ]
               },
               "kind": {

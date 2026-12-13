@@ -28,9 +28,14 @@ test('compute wire schema couples v2 attribution and self-reported evidence', ()
   const agent = {...event, channel: 'codex', feature: 'skill:fixture', success: null,
     nonce: 'g10000000-0000-4000-8000-000000000002.compute'};
   assert.equal(validate(agent), true, JSON.stringify(validate.errors));
+  const antigravity = {...agent, channel: 'antigravity', feature: 'mcp:hanamesh_status'};
+  assert.equal(validate(antigravity), true, JSON.stringify(validate.errors));
   for (const invalid of [
     {...event, receipt: {}},
     {...event, channel: 'claude'},
+    {...event, channel: 'antigravity'},
+    {...event, channel: 'gemini'},
+    {...antigravity, nonce: event.nonce},
     {...agent, nonce: event.nonce},
     {...agent, remotePluginId: 'fixture'},
     {...event, evidence: {...event.evidence, level: 'vcn-verified'}},

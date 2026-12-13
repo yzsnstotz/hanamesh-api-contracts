@@ -257,7 +257,8 @@
         "channel": {
           "enum": [
             "claude",
-            "codex"
+            "codex",
+            "antigravity"
           ]
         },
         "feature": {

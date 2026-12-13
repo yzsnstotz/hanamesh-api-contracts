@@ -49,7 +49,7 @@ interface UsageComputeEventBase {
 }
 export type UnsignedComputeUsageEvent = UsageComputeEventBase & (
   | {readonly channel: 'dsh'}
-  | {readonly channel: 'claude' | 'codex'; readonly feature: string; readonly success: boolean | null} & (
+  | {readonly channel: 'claude' | 'codex' | 'antigravity'; readonly feature: string; readonly success: boolean | null} & (
       | {readonly remotePluginId: string; readonly remotePluginName: string}
       | {readonly remotePluginId?: never; readonly remotePluginName?: never}
     )

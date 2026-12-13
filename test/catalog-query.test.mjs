@@ -8,7 +8,8 @@ const base={sort:'relevance',searchMode:'keyword',limit:20};
 test('U1 query contract accepts all seven sorts, three modes and all common dimensions together',()=>{
  const query=check('query');
  for(const sort of CATALOG_QUERY_SORTS)for(const searchMode of ['keyword','hybrid','names'])assert.equal(query({...base,sort,searchMode,q:'git',official:true,categories:['git','office'],source:'awesome',claim:'claimed',repo:'owner/repo',channel:'claude',domain:'code',subdivision:'development',installable:true}),true,JSON.stringify(query.errors));
- for(const invalid of [{...base,sort:'unknown'},{...base,official:false},{...base,limit:201},{...base,unknown:true},{...base,searchMode:'semantic'},{...base,categories:['git','  ']}])assert.equal(query(invalid),false);
+ for(const channel of ['hanamesh','claude','codex','dsh','antigravity'])assert.equal(query({...base,channel}),true,channel);
+ for(const invalid of [{...base,channel:'gemini'},{...base,sort:'unknown'},{...base,official:false},{...base,limit:201},{...base,unknown:true},{...base,searchMode:'semantic'},{...base,categories:['git','  ']}])assert.equal(query(invalid),false);
 });
 test('U1 pages require rank, cap flags, complete facet dimensions and an opaque nullable cursor',()=>{
  const page=check('page'),value={items:[],total:0,capped:false,facets:{all:0,categories:[],sources:[],channels:[],domains:[],subdivisions:[]},nextCursor:null,snapshot:'snapshot',policyVersion:2,searchMode:'keyword',indexReady:true,directoryReady:true,rankingReady:true,rankingVersion:'12'};
