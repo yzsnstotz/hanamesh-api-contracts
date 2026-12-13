@@ -1,4 +1,4 @@
-# Unreleased (version assigned by orchestration; proposed 0.38.0)
+# Unreleased (0.38.0, assigned by orchestration 12-13; tag at merge train)
 
 - Fourth channel `antigravity` (Google Antigravity: desktop App, IDE and the `agy` CLI share one plugin directory). Owner 12-13: channel id `antigravity`. Catalog query `channel`, card `channels` and `installMethods[].channel`, and discovery query `channel` accept `antigravity`. Compute usage events accept `channel:'antigravity'` with the same agent fields as Claude Code and Codex (feature, success, optional paired remote plugin identity, website consent generation nonce). Antigravity install methods use the existing `kind:'agent'` with the native `agy plugin install <GitHub URL>` command; no new kind. Breaking for 0.x readers: a reader pinned to an earlier version rejects the new channel value.
 
