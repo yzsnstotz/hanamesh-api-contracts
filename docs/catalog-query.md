@@ -8,7 +8,7 @@ The seven sorts are relevance, popular, latest, stars, downloads, id and trendin
 
 Category values have OR semantics; different dimensions have AND semantics. Source uses active source-link membership, repo is a case-insensitive exact identity; a literal owner/repo in q retains the existing repository prefix guard. Claim is an Indexer-owned projection of Registry public facts, never a cross-schema join. Unknown claim is not unclaimed. Subdivision must belong to the selected domain. Counts and results include listed plugins even when their assessment is insufficient.
 
-Cursor is opaque and binds the normalized query including page size, resolved semantic candidate order, policy, authority and projection epochs. Changes invalidate it explicitly; Host maps this to the existing paginationReset behavior. No offset paging or full-catalog application filtering/sorting is allowed.
+Cursor is opaque keyset continuation: it binds the normalized query including page size, resolved semantic candidate order and policy, and carries the last row's stored sort key and Hana ID. A catalog write (projection epoch, authority or popularity generation) does not invalidate it; the next page continues after that row and may repeat or skip a plugin that moved meanwhile, as in Stripe `starting_after` and GitHub cursor pagination. A text-relevance rank is a window position rather than a stored key, so a text query sorted by relevance still binds its data version; a change invalidates that cursor explicitly and Host maps it to the existing paginationReset behavior. No offset paging or full-catalog application filtering/sorting is allowed.
 
 D1 category/source facets use the official/channel directory scope and ignore q/category/source/claim/repo. Channels exclude their own channel selection. Domain/subdivision and insufficient-data counts use the common query relation with independent cap flags. New domain filtering must be composed without discarding those existing facet distinctions. Remaining edge cases are being aligned to the frozen D1 oracle during U1 implementation; this draft must not be adopted before the measured provider delivery and review. No U2 route switch, fallback path or new product ranking policy is authorized by this document.
 
@@ -28,7 +28,7 @@ and deduplicates. The raw `q` may occupy at most 512 UTF-8 bytes before normaliz
 then applies NFKC, trimming, lowercasing and Unicode letter/number/mark tokenization and allows at
 most 32 distinct terms. Use `isCatalogQueryTextWithinBounds(q)` together with the portable Schema.
 The cursor is a nonempty, unpadded Base64URL token, at most 4096 characters. Indexer validates the
-decoded cursor against the query and serving snapshot. Invalid query parameters return HTTP 400
+decoded cursor against the query (and, for text relevance only, the serving snapshot). Invalid query parameters return HTTP 400
 `INDEXER_INVALID_INPUT`; malformed or stale cursors return HTTP 409
 `INDEXER_SEARCH_CURSOR_INVALID` from the unified query service.
 
