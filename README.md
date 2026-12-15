@@ -1,10 +1,10 @@
 # @hanamesh/api-contracts
 
-This package exposes the consumed current quote-v2 provider types and exact current ABI artifacts,
+This package exposes the pinned quote-v2 provider types and exact ABI artifacts,
 plus the isolated [C09 search-miss export response schemas](docs/search-miss-export.md)
 at `/host/search-miss-export`.
 The root and `/chain/quote-v2` export QUOTE_V2_CONTRACT metadata; provider functions are not runtime
-stubs. Type-only exports describe the actual @hanamesh/server-chain API.
+stubs. Type-only exports describe the provider snapshot recorded in provenance.
 
 Canonical contracts: https://github.com/yzsnstotz/hanamesh-docs/blob/main/contracts/C-CHAIN-RELEASE-QUOTE-V2.md
 and C-CONTRACTS-RELEASE-QUOTE-V2.md in the same directory. ABI revision is 2.4.0.
@@ -18,8 +18,8 @@ explicitly delegate (including to themselves) before their balance counts as vot
 power. No application automatically delegates. Permit uses the token name, version
 `1`, chain ID and token address as its EIP-712 domain, with the OZ shared nonce.
 
-API 0.24.0 mirrors the Chain 0.41.0 reader declarations byte-for-byte from the
-commit and SHA256 recorded in `contracts/chain/quote-v2/provenance.json`.
+The ABI 2.4.0 declarations mirror the ABI-facing Chain 0.41.0 reader snapshot listed in
+`contracts/chain/quote-v2/provenance.json`, which records its commit and declaration SHA256.
 The market reader exposes `readMarketAnchor`, `withMarketAnchorScope`,
 `readMarketHead`, `readMarketWindow`, `readMarketState`, and `readBondLive`.
 Window and state reads carry explicit anchors and sealed binding/carry facts;
@@ -36,13 +36,11 @@ The five-provider alignment audit, including the contracts owned by Indexer,
 Registry, Custody and Semantic, is in [docs/provider-alignment-0.22.13.md](docs/provider-alignment-0.22.13.md).
 Those providers continue to export their own public contracts.
 
-Release flow: independent review, PR merge to main, `v0.24.0` tag, then normal
-`npm pack` and npm publication from that tag. Host must consume the published
-`@hanamesh/api-contracts@0.24.0` (exact version), together with Chain 0.41.0.
-A candidate branch or local tarball is not the official release.
+Consumers should use the API Contracts version declared by their own release. For Host, use
+its exact API Contracts peer and the Chain commit resolved in that release's lockfile.
+Import newer SDK-only reader methods and RPC helpers from `@hanamesh/server-chain/quote-v2`.
 
-Candidate status: independently reviewed for API 0.24.0; no tag or npm publication is performed here.
-The exact provider commit is 8d801c4ed02f013f5f34a6ead510a138cbbb0f96. New live facts use migrated, closedAt,
+New live facts use migrated, closedAt,
 migratedAt and closingQuote; migrationState has only open/completed. migrationQuote is the Bond
 contribution, migrationPoolQuote includes donations. Provider declarations expose signer rotation
 and advanceEpoch builders, and require a verified official pool for reserve/claim recipient guards.
