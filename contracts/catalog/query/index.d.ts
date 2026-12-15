@@ -136,7 +136,7 @@ export interface CatalogHttpInstallMethod {
   readonly target?: CatalogInstallTarget;
   readonly targetUnavailableReason?: string;
   readonly npmOwnership?: CatalogNpmOwnership;
-  /** `kind:'agent'` from a marketplace the author ships in the card's own repository: add `repo` first, then install `spec`; `ref` is the commit read. */
+  /** Only for `kind:'agent'` on `channel:'claude'|'codex'` from a marketplace the author ships in the card's own repository: add `repo` first, then install `spec`; `ref` is the commit read. */
   readonly marketplaceSource?: { readonly repo: string; readonly ref: string };
 }
 

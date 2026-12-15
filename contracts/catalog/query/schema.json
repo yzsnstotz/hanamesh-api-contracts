@@ -882,6 +882,14 @@
                 "additionalProperties": false
               }
             },
+            "dependentSchemas": {
+              "marketplaceSource": {
+                "properties": {
+                  "kind": { "const": "agent" },
+                  "channel": { "enum": ["claude", "codex"] }
+                }
+              }
+            },
             "required": [
               "channel",
               "kind",
