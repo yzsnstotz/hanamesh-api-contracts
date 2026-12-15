@@ -140,3 +140,7 @@ An unavailable field carries `null` and a matching `unknownReasons` entry. Web a
 ## Antigravity install methods (0.38.0)
 
 `installMethods[]` with `channel:'antigravity'` use `kind:'agent'`. `command` is one of the two native Antigravity forms ([Antigravity plugins](https://antigravity.google/docs/plugins)): `agy plugin install <name>@<marketplace>` for an official marketplace entry (some entries have no repository URL), or `agy plugin install https://github.com/<owner>/<repo>[/tree/<ref>/<path>]` for a repository or subdirectory plugin. The schema constrains `channel` and `kind`; the Indexer owns the exact command text.
+
+## Author marketplace install methods
+
+`installMethods[]` with `channel:'claude'|'codex'` and `kind:'agent'` may carry `marketplaceSource:{repo,ref}` when the Indexer read the marketplace the author ships in the card's own GitHub repository (`.claude-plugin/marketplace.json` or `.agents/plugins/marketplace.json`). Users add that marketplace before installing `spec` (`<entry>@<marketplace>`): `claude plugin marketplace add <repo>` ([Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)) or `codex plugin marketplace add <repo>` ([Codex plugin build](https://developers.openai.com/codex/plugins/build)). `repo` is lower-case `owner/repo`; `ref` is the 40-hex commit the Indexer read. Methods without `marketplaceSource` are unchanged.

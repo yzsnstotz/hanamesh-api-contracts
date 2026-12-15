@@ -166,3 +166,21 @@ test('sort direction is an optional desc/asc selector on every ranking sort, nev
   }
   assert.throws(() => decodeCatalogQueryParams(new URLSearchParams('sort=latest&searchMode=keyword&limit=24&direction=asc&direction=desc')), RangeError);
 });
+
+test('an author-marketplace agent method may carry marketplaceSource {repo, ref}; other shapes are rejected', () => {
+  const ajv = new Ajv({ strict: true }); ajv.addSchema(LOCALIZED_SCHEMA); ajv.addSchema(DISCOVERY_SCHEMA); ajv.addSchema(CATALOG_QUERY_SCHEMA);
+  const validate = ajv.compile({ $ref: `${CATALOG_QUERY_SCHEMA.$id}#/$defs/httpCard` });
+  const method = { channel: 'claude', kind: 'agent', spec: 'memvault@memvault', command: null, allowBuild: [], sourceId: 'github-search', sourceRef: 'o/memvault' };
+  const card = {
+    hanaId: '0192c7e8-0410-4000-8000-000000000004', displayName: 'MemVault', githubRepo: 'o/memvault',
+    repoSubdirectory: 'plugins/memvault', npmPackageName: null, summary: { en: null, zh: null }, categories: [], keywords: [],
+    publisher: null, ownerPrincipalId: null, sourceLinks: [], channels: ['claude'], installMethods: [method],
+    oneClickInstall: { allowed: false, reason: null }, npmOwnership: null, browseOnlyReason: null, official: false, hanameshOfficial: false,
+  };
+  const withSource = source => ({ ...card, installMethods: [{ ...method, marketplaceSource: source }] });
+  assert.equal(validate(card), true, JSON.stringify(validate.errors));
+  assert.equal(validate(withSource({ repo: 'o/memvault', ref: 'a'.repeat(40) })), true, JSON.stringify(validate.errors));
+  for (const bad of [{ repo: 'O/MemVault', ref: 'a'.repeat(40) }, { repo: 'o/memvault', ref: 'main' }, { repo: 'o/memvault' }, { repo: 'o/memvault', ref: 'a'.repeat(40), extra: 1 }]) {
+    assert.equal(validate(withSource(bad)), false, JSON.stringify(bad));
+  }
+});
