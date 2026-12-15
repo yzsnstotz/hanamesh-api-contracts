@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { marketplaceCases } from './fixtures/marketplace-methods.mjs';
 import Ajv from 'ajv/dist/2020.js';
 import {DISCOVERY_SCHEMA} from '@hanamesh/api-contracts/catalog/discovery';
 import {LOCALIZED_SCHEMA} from '@hanamesh/api-contracts/catalog/localized';
@@ -183,4 +184,25 @@ test('an author-marketplace agent method may carry marketplaceSource {repo, ref}
   for (const bad of [{ repo: 'O/MemVault', ref: 'a'.repeat(40) }, { repo: 'o/memvault', ref: 'main' }, { repo: 'o/memvault' }, { repo: 'o/memvault', ref: 'a'.repeat(40), extra: 1 }]) {
     assert.equal(validate(withSource(bad)), false, JSON.stringify(bad));
   }
+});
+
+test('marketplaceSource is limited to Claude and Codex agent methods, leaving old methods unchanged', () => {
+  const ajv = new Ajv({ strict: true });
+  ajv.addSchema(LOCALIZED_SCHEMA);
+  ajv.addSchema(DISCOVERY_SCHEMA);
+  ajv.addSchema(CATALOG_QUERY_SCHEMA);
+  const validate = ajv.compile({ $ref: `${CATALOG_QUERY_SCHEMA.$id}#/$defs/httpCard` });
+  const card = method => ({
+    hanaId: '0192c7e8-0410-4000-8000-000000000004', displayName: 'MemVault', githubRepo: 'o/memvault',
+    repoSubdirectory: 'plugins/memvault', npmPackageName: null, summary: { en: null, zh: null }, categories: [], keywords: [],
+    publisher: null, ownerPrincipalId: null, sourceLinks: [], channels: [method.channel], installMethods: [method],
+    oneClickInstall: { allowed: false, reason: null }, npmOwnership: null, browseOnlyReason: null, official: false, hanameshOfficial: false,
+  });
+  const mismatches = [];
+  for (const { method, withSource, allowed } of marketplaceCases) {
+    assert.equal(validate(card(method)), true, JSON.stringify(validate.errors));
+    const actual = validate(card(withSource));
+    if (actual !== allowed) mismatches.push({ method: withSource, expected: allowed, actual });
+  }
+  assert.deepEqual(mismatches, []);
 });
