@@ -1,3 +1,7 @@
+# 0.38.1 candidate
+
+- Catalog query: `installMethods[].marketplaceSource` is accepted only on `kind:'agent'` methods for the `claude` and `codex` channels. Methods without it are unchanged.
+
 # 0.38.0 candidate
 
 - Fourth channel `antigravity` (Google Antigravity: desktop App, IDE and the `agy` CLI share one plugin directory). Owner 12-13: channel id `antigravity`. Catalog query `channel`, card `channels` and `installMethods[].channel`, and discovery query `channel` accept `antigravity`. Compute usage events accept `channel:'antigravity'` with the same agent fields as Claude Code and Codex (feature, success, optional paired remote plugin identity, website consent generation nonce). Antigravity install methods use the existing `kind:'agent'`; `command` is one of the two native forms (https://antigravity.google/docs/plugins): `agy plugin install <name>@<marketplace>` for official marketplace entries (32 of the 135 have no repository URL) or `agy plugin install https://github.com/<owner>/<repo>[/tree/<ref>/<path>]`; no new kind. Breaking for 0.x readers: a reader pinned to an earlier version rejects the new channel value.
