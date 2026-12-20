@@ -2,6 +2,7 @@ import type {QuoteV2Deployment,QuoteV2Authorization,QuoteV2Reader,QuoteV2MarketW
 import {QUOTE_V2_CONTRACT} from '@hanamesh/api-contracts/chain/quote-v2';
 import type {createQuoteV2Reader as CreateReader,createQuoteV2ReadRpcBatch as CreateRpcBatch,calculateQuoteV2GasMargin as Margin} from '@hanamesh/api-contracts';
 import type {createQuoteV2Reader as CreateSubpathReader} from '@hanamesh/api-contracts/chain/quote-v2';
+import type {QuoteV2CustodyStartBase,QuoteV2CustodyStartFact,QuoteV2ReleaseStartFact,QuoteV2ReleaseStateFact} from '@hanamesh/api-contracts/chain/quote-v2';
 import type {PublicClient} from 'viem';
 
 const protocol:'release-quote-v2'=QUOTE_V2_CONTRACT.protocol;
@@ -14,6 +15,27 @@ const quote:`0x${string}`=auth.quote;
 const bad:QuoteV2Deployment={...d,protocol:'unsupported'};
 declare const margin:typeof Margin;
 const gas:bigint=margin(604617n);
+
+// A confirmed observation is sufficient even when the triggering logs are unavailable.
+declare const base:QuoteV2CustodyStartBase;
+const started:QuoteV2CustodyStartFact={...base,status:'started',trigger:'migration',startedAt:'2026-12-01T00:00:00.000Z'};
+const pending:QuoteV2CustodyStartFact={...base,status:'not-started'};
+const observedNumber:string=started.source.blockNumber;
+const observedHash:`0x${string}`=pending.source.blockHash;
+// @ts-expect-error the start has no originating transaction
+started.transactionHash;
+// @ts-expect-error the observation number belongs to source
+started.blockNumber;
+// @ts-expect-error the observation hash belongs to source
+started.blockHash;
+// @ts-expect-error a pending fact has no start time
+pending.startedAt;
+declare const startFact:QuoteV2ReleaseStartFact;
+declare const stateFact:QuoteV2ReleaseStateFact;
+// @ts-expect-error neither reader exposes the trigger transaction
+startFact.startTransaction;
+// @ts-expect-error the publication reader also uses Bond state
+stateFact.startTransaction;
 
 // The current market ports preserve the explicit anchor, binding and carry types.
 async function marketPorts(){

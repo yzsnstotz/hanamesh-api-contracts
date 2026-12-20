@@ -8,10 +8,13 @@
   "providerRepository": "yzsnstotz/hanamesh-server-chain",
   "providerCommit": "8d801c4ed02f013f5f34a6ead510a138cbbb0f96",
   "providerVersion": "0.41.0",
-  "providerDeclarationsSHA256": "a40a2cc6f72527a4c0f1ca8dbe4904710e51c97201e9f2db8dcc6e0cd2a5a054",
+  "providerDeclarationsSHA256": "cd6f5fbbdec07775d3e2ca5c187004b00f5105438c38a10e0a5661e951554a12",
   "quoteListDeclarations": {
     "providerVersion": "0.48.2",
     "providerCommit": "d6733ef23926039553ddb52c7618d5fa33e54dda"
+  },
+  "releaseStartDeclarations": {
+    "providerCommit": "e9e2db473f06812ff108c46daec26634e34d87f0"
   },
   "gasHandling": {
     "project": "Uniswap/interface",
