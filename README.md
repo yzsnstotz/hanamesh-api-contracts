@@ -20,6 +20,7 @@ power. No application automatically delegates. Permit uses the token name, versi
 
 The ABI 2.4.0 declarations mirror the ABI-facing Chain 0.41.0 reader snapshot listed in
 `contracts/chain/quote-v2/provenance.json`, which records its commit and declaration SHA256.
+The quote-list declarations (`listQuotes`, `QuoteV2QuoteList`) follow Chain 0.48.2, recorded there as `quoteListDeclarations`.
 The market reader exposes `readMarketAnchor`, `withMarketAnchorScope`,
 `readMarketHead`, `readMarketWindow`, `readMarketState`, and `readBondLive`.
 Window and state reads carry explicit anchors and sealed binding/carry facts;

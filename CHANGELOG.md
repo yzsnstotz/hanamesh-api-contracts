@@ -1,3 +1,7 @@
+# Next candidate
+
+- Quote list follows Chain 0.48.2: `listQuotes({quotes})` reads the requested quotes from the current Factory `quoteConfig`, and `quotes[].configured` is removed. `GET /v1/host/issuance/launch-support` answers 503 `HOST_QUOTE_NOT_AVAILABLE` when no quote is enabled, never 200 with an empty list.
+
 # 0.38.1 candidate
 
 - Catalog query: `installMethods[].marketplaceSource` is accepted only on `kind:'agent'` methods for the `claude` and `codex` channels. Methods without it are unchanged.

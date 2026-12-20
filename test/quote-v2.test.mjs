@@ -25,6 +25,8 @@ test('provider declarations match their recorded source snapshot without loading
  const declarations=await readFile(new URL('provider.d.ts',dir));
  assert.equal(createHash('sha256').update(declarations).digest('hex'),provenance.providerDeclarationsSHA256);
  assert.equal(provenance.providerVersion,'0.41.0');assert.match(provenance.providerCommit,/^[0-9a-f]{40}$/);
+ assert.equal(provenance.quoteListDeclarations.providerVersion,'0.48.2');assert.match(provenance.quoteListDeclarations.providerCommit,/^[0-9a-f]{40}$/);
+ assert.match(declarations.toString(),/listQuotes\(input:\{quotes:readonly Address\[\]\}\)/);assert.doesNotMatch(declarations.toString(),/\bconfigured:/);
  for(const name of ['readMarketAnchor','withMarketAnchorScope','readMarketHead','readMarketWindow','readMarketState','readBondLive']) assert.match(declarations.toString(),new RegExp(name+'(?:<T>)?\\('));
  assert.match(declarations.toString(),/readonly method:'eth_chainId'\|/);
  for(const name of ['withMarketReadBatch','withMarketHistoryBatch','readMarketHistoryBatch','readMarketFactsBatch','readMarketHistory','readBond','quoteBuy','previewSell','quoteSell']) assert.doesNotMatch(declarations.toString(),new RegExp('\\b'+name+'(?:<T>)?\\('));
