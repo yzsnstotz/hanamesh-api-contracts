@@ -25,7 +25,7 @@ test('provider declarations match their recorded source snapshot without loading
  const declarations=await readFile(new URL('provider.d.ts',dir));
  assert.equal(createHash('sha256').update(declarations).digest('hex'),provenance.providerDeclarationsSHA256);
  assert.equal(provenance.providerVersion,'0.41.0');assert.match(provenance.providerCommit,/^[0-9a-f]{40}$/);
- assert.equal(provenance.quoteListDeclarations.providerVersion,'0.48.2');assert.match(provenance.quoteListDeclarations.providerCommit,/^[0-9a-f]{40}$/);
+ assert.equal(provenance.quoteListDeclarations.providerVersion,'0.49.1');assert.match(provenance.quoteListDeclarations.providerCommit,/^[0-9a-f]{40}$/);
  assert.equal(provenance.releaseStartDeclarations.providerCommit,'e9e2db473f06812ff108c46daec26634e34d87f0');
  assert.doesNotMatch(declarations.toString(),/\bQuoteV2StartTransaction\b/);
  assert.match(declarations.toString(),/listQuotes\(input:\{quotes:readonly Address\[\]\}\)/);assert.doesNotMatch(declarations.toString(),/\bconfigured:/);

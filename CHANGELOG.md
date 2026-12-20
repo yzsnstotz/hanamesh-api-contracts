@@ -1,8 +1,8 @@
-# Next candidate
+# 0.39.0 candidate
 
 - Breaking type change for release starts. Both reader results drop `startTransaction`, and `QuoteV2StartTransaction` is retired. A started `QuoteV2CustodyStartFact` no longer carries `transactionHash`, `blockNumber` or `blockHash` at the top level. The confirmed observation block remains in `source`.
 
-- Quote list follows Chain 0.48.2: `listQuotes({quotes})` reads the requested quotes from the current Factory `quoteConfig`, and `quotes[].configured` is removed. `GET /v1/host/issuance/launch-support` answers 503 `HOST_QUOTE_NOT_AVAILABLE` when no quote is enabled, never 200 with an empty list.
+- Quote list follows Chain 0.49.1: `listQuotes({quotes})` reads the requested quotes from the current Factory `quoteConfig`, and `quotes[].configured` is removed. `GET /v1/host/issuance/launch-support` answers 503 `HOST_QUOTE_NOT_AVAILABLE` when no quote is enabled, never 200 with an empty list.
 
 # 0.38.1 candidate
 
