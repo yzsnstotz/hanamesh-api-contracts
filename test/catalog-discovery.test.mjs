@@ -62,3 +62,12 @@ test('list and detail items may carry the DSH host requirement declarations, nev
  const defs=schema().$defs;
  for(const name of ['listFields','item','detailFields','detailItem'])assert.deepEqual(defs[name].properties.hostRequirement,{$ref:'#/$defs/hostRequirement'});
 });
+test('a delisting reason and unverified npm packages are detail only, and one reason is public',()=>{
+ const card={hanaId:'fixture',...sparse},detail={...card,reasons:[]},gone={listingStatus:'delisted',delistedReason:'repository-unavailable'};
+ assert.equal(validate('detailItem',{...detail,...gone}),true);
+ assert.equal(validate('detailItem',{...detail,listingStatus:'delisted'}),true,'any other delisting states no reason');
+ for(const wrong of [{...gone,delistedReason:'security'},{delistedReason:'repository-unavailable'},{...gone,canonicalHanaId:'other'}])assert.equal(validate('detailItem',{...detail,...wrong}),false);
+ assert.equal(validate('detailItem',{...detail,unverifiedNpmPackages:['@acme/tool']}),true);
+ for(const wrong of [[],['a','a'],[''],'a'])assert.equal(validate('detailItem',{...detail,unverifiedNpmPackages:wrong}),false);
+ for(const extra of [gone,{unverifiedNpmPackages:['@acme/tool']}])assert.equal(validate('item',{...card,...extra}),false);
+});

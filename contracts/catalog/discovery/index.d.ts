@@ -25,6 +25,13 @@ export interface CatalogHostRequirement {readonly basis:'manifest'|'undeclared';
 export interface DiscoveryReason {readonly text:LocalizedText;readonly evidence:readonly DiscoveryEvidence[]}
 /** Recommendation reasons never appear in list/search DTOs. */
 export interface DiscoveryDetailFields extends DiscoveryListFields {readonly reasons:readonly DiscoveryReason[];readonly rating?:CatalogRatingDetail}
+/** Catalog facts that only a single card's detail carries; list, search and selected cards never do. */
+export interface CatalogCardDetailFacts {
+  /** The one public reason for a delisting: GitHub kept saying that the card's repository does not exist. Every other delisted card states no reason. */
+  readonly delistedReason?:'repository-unavailable';
+  /** Npm packages among `installMethods` whose publisher could not be connected to the card's repository: not verified, nothing more. */
+  readonly unverifiedNpmPackages?:readonly string[];
+}
 export interface DiscoveryFacet {readonly id:string;readonly name:LocalizedText;readonly count:number;readonly capped:boolean}
 export interface DiscoveryPage<T extends {readonly hanaId:string}={readonly hanaId:string}> {readonly projection:DiscoveryProjection;readonly capped:boolean;readonly items:readonly (T & DiscoveryListFields)[];readonly next:string|null;readonly total:number;readonly domains:readonly DiscoveryFacet[];readonly subdivisions:readonly DiscoveryFacet[];readonly phase:'early'|'growth';readonly window?:{readonly capped:boolean;readonly countsCapped:boolean;readonly indexReady:boolean}}
 

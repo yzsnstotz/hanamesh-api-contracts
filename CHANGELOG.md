@@ -1,3 +1,10 @@
+# 0.40.0 candidate
+
+- Card detail (`detailItem`) may carry two optional fields. List, search and selected cards refuse both; the type is `CatalogCardDetailFacts`.
+  - `delistedReason`: the only value is `repository-unavailable`, and only together with `listingStatus:"delisted"`. A card delisted for any other reason carries no reason. Install facts of a delisted card stay withheld.
+  - `unverifiedNpmPackages`: names of npm packages in `installMethods` whose publisher could not be connected to the card's repository. It means not verified, nothing more. Omitted when there is none.
+- No existing field changes. A reader that checks card keys exactly must accept both before a provider emits them.
+
 # 0.39.0 candidate
 
 - Breaking type change for release starts. Both reader results drop `startTransaction`, and `QuoteV2StartTransaction` is retired. A started `QuoteV2CustodyStartFact` no longer carries `transactionHash`, `blockNumber` or `blockHash` at the top level. The confirmed observation block remains in `source`.

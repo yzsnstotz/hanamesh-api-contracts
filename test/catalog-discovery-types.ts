@@ -15,3 +15,9 @@ const detailShots:readonly string[]|undefined=detail.screenshots;
 void [shots,detailShots];
 const host:string|null|undefined=list.hostRequirement?.requirement;
 void host;
+declare const facts:import('@hanamesh/api-contracts/catalog/discovery').CatalogCardDetailFacts;
+const delisted:'repository-unavailable'|undefined=facts.delistedReason;
+const unverified:readonly string[]|undefined=facts.unverifiedNpmPackages;
+// @ts-expect-error list cards never carry the reason
+list.delistedReason;
+void [delisted,unverified];
